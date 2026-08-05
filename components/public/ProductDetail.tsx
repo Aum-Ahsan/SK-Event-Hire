@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
+import { Seo } from "@/components/common/Seo";
+import { CONFIG } from "@/config/config";
 import { hireProducts } from "@/lib/data";
 
 export function ProductDetail({ slug }: { slug: string }) {
@@ -79,7 +81,18 @@ export function ProductDetail({ slug }: { slug: string }) {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
-    <div className="public-site approved-detail">
+    <div
+      className="public-site approved-detail"
+      style={{
+        fontFamily: CONFIG.typography.fontFamily.secondary,
+        backgroundColor: CONFIG.colors.background.primary,
+        color: CONFIG.colors.text.primary,
+      }}
+    >
+      <Seo
+        title={`${p.name} Hire | SK Event Hire Melbourne`}
+        description={p.summary || p.description}
+      />
       <PublicHeader active="Hire Products" />
       <main>
         <div className="product-crumb">

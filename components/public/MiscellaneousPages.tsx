@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
+import { Seo } from "@/components/common/Seo";
+import { CONFIG } from "@/config/config";
 import { genericPages, publicReviews } from "@/lib/data";
 import { Field } from "@/components/common/CommonUI";
 import planningPageData from "@/data/pages/planning.json";
@@ -83,9 +85,23 @@ export function SitemapPage() {
 export function GenericPublicPage({ kind }: { kind: string }) {
   const p = (kind === "about" ? aboutPageData.about : genericPages[kind]) || genericPages.planning;
 
+  const meta = kind === "about" ? aboutPageData.meta : undefined;
+
   return (
-    <div className="public-site">
-      <PublicHeader />
+    <div
+      className="public-site"
+      style={{
+        fontFamily: CONFIG.typography.fontFamily.secondary,
+        backgroundColor: CONFIG.colors.background.primary,
+        color: CONFIG.colors.text.primary,
+      }}
+    >
+      <Seo
+        title={meta?.title || p.title}
+        description={meta?.description || p.text}
+        keywords={meta?.keywords}
+      />
+      <PublicHeader active={kind === "about" ? "About" : ""} />
       <main className="public-main">
         <section className="image-hero">
           <img src={p.image} alt={p.title} />
@@ -169,7 +185,19 @@ export function EventPlanningConsultationPage() {
     ],
   ];
   return (
-    <div className="public-site planning-consultation">
+    <div
+      className="public-site planning-consultation"
+      style={{
+        fontFamily: CONFIG.typography.fontFamily.secondary,
+        backgroundColor: CONFIG.colors.background.primary,
+        color: CONFIG.colors.text.primary,
+      }}
+    >
+      <Seo
+        title={planningPageData.meta?.title}
+        description={planningPageData.meta?.description}
+        keywords={planningPageData.meta?.keywords}
+      />
       <PublicHeader active="Event Planning" />
       <main>
         <section className="planning-hero">

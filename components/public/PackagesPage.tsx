@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
+import { Seo } from "@/components/common/Seo";
+import { CONFIG } from "@/config/config";
 import { curatedPackages, eventPackages } from "@/lib/data";
 import packagesPageData from "@/data/pages/packages.json";
 
@@ -15,7 +17,19 @@ export function PackagesCollectionsLanding() {
     eventType
   )}&date=${eventDate}&guests=${guestCount}`;
   return (
-    <div className="public-site package-landing">
+    <div
+      className="public-site package-landing"
+      style={{
+        fontFamily: CONFIG.typography.fontFamily.secondary,
+        backgroundColor: CONFIG.colors.background.primary,
+        color: CONFIG.colors.text.primary,
+      }}
+    >
+      <Seo
+        title={packagesPageData.meta?.title}
+        description={packagesPageData.meta?.description}
+        keywords={packagesPageData.meta?.keywords}
+      />
       <PublicHeader active="Packages" />
       <main>
         <section className="package-hero">

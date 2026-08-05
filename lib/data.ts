@@ -1,9 +1,11 @@
-import productsData from "@/data/products.json";
-import packagesData from "@/data/packages.json";
+import productsData from "@/data/pages/products.json";
+import packagesData from "@/data/pages/packages.json";
 import portalData from "@/data/portal.json";
-import publicData from "@/data/public.json";
-import blogData from "@/data/blog.json";
-import genericPagesData from "@/data/genericPages.json";
+import galleryData from "@/data/pages/gallery.json";
+import blogData from "@/data/pages/blog.json";
+import aboutData from "@/data/pages/about.json";
+import reviewsData from "@/data/pages/reviews.json";
+import helpData from "@/data/pages/help.json";
 
 export type Stage = {
   key: string;
@@ -29,10 +31,15 @@ export type HireProduct = {
   minimum: string;
 };
 
-export const eventTypes: string[] = productsData.eventTypes;
-export const categories: [string, string, string][] = productsData.categories as [string, string, string][];
+export const eventTypes: string[] = productsData.eventTypes || [
+  "Wedding or engagement",
+  "Birthday or private party",
+  "Corporate event",
+  "Outdoor garden party",
+];
+export const categories: [string, string, string][] = (productsData.categories || productsData.subcategories) as [string, string, string][];
 export const coreHireProducts: HireProduct[] = productsData.coreHireProducts;
-export const additionalHireProducts: HireProduct[] = productsData.additionalHireProducts;
+export const additionalHireProducts: HireProduct[] = productsData.additionalHireProducts || [];
 export const hireProducts: HireProduct[] = [...coreHireProducts, ...additionalHireProducts];
 
 export const curatedPackages: [string, string, string, string][] = packagesData.curatedPackages as [string, string, string, string][];
@@ -54,13 +61,15 @@ export const accountData = portalData.accountData as unknown as Record<
   }
 >;
 
-export const showcaseCards = publicData.showcaseCards;
-export const publicReviews = publicData.publicReviews;
-export const helpTopics: [string, string, string][] = publicData.helpTopics as [string, string, string][];
+export const showcaseCards = galleryData.showcaseCards;
+export const publicReviews = reviewsData.publicReviews || [];
+export const helpTopics: [string, string, string][] = (helpData.helpTopics || []) as [string, string, string][];
 
-export const guides: [string, string, string][] = blogData.guides as [string, string, string][];
+export const guides: [string, string, string][] = (blogData.guides || []) as [string, string, string][];
 
-export const genericPages = genericPagesData as unknown as Record<
+export const genericPages = {
+  about: aboutData.about,
+} as unknown as Record<
   string,
   {
     title: string;
@@ -70,4 +79,3 @@ export const genericPages = genericPagesData as unknown as Record<
     items: [string, string][];
   }
 >;
-

@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
+import { Seo } from "@/components/common/Seo";
+import { CONFIG } from "@/config/config";
 import { guides } from "@/lib/data";
 import blogData from "@/data/pages/blog.json";
 
@@ -103,7 +105,19 @@ export function BlogResourceCentrePage({ article = false }: { article?: boolean 
   );
   if (article) return <BlogArticlePage />;
   return (
-    <div className="public-site blog-resource">
+    <div
+      className="public-site blog-resource"
+      style={{
+        fontFamily: CONFIG.typography.fontFamily.secondary,
+        backgroundColor: CONFIG.colors.background.primary,
+        color: CONFIG.colors.text.primary,
+      }}
+    >
+      <Seo
+        title={blogData.meta?.title}
+        description={blogData.meta?.description}
+        keywords={blogData.meta?.keywords}
+      />
       <PublicHeader active="Blog" />
       <main>
         <section className="blog-hero">

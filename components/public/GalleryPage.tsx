@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
+import { Seo } from "@/components/common/Seo";
+import { CONFIG } from "@/config/config";
 import { showcaseCards } from "@/lib/data";
 import galleryData from "@/data/pages/gallery.json";
 
@@ -134,7 +136,19 @@ export function GalleryCaseStudiesPage({ story = false }: { story?: boolean }) {
   );
   if (story) return <GalleryStoryPage />;
   return (
-    <div className="public-site editorial-page">
+    <div
+      className="public-site editorial-page"
+      style={{
+        fontFamily: CONFIG.typography.fontFamily.secondary,
+        backgroundColor: CONFIG.colors.background.primary,
+        color: CONFIG.colors.text.primary,
+      }}
+    >
+      <Seo
+        title={galleryData.meta?.title}
+        description={galleryData.meta?.description}
+        keywords={galleryData.meta?.keywords}
+      />
       <PublicHeader active="Gallery" />
       <main>
         <section className="gallery-restored-hero">

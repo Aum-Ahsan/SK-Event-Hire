@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Event Hire Products Catalogue | SK Event Hire Melbourne",
+    "description": "Browse our full range of event furniture, marquees, ambient lighting, tableware and décor available for hire across Melbourne.",
+    "keywords": "event hire products, table hire, chair hire, marquee hire melbourne, tableware hire"
+  },
   "hero": {
     "crumb": "Hire Products",
     "kicker": "PRODUCT HIRE FOR EVERY EVENT",
@@ -10,6 +15,22 @@
     "subtitle": "Set your dates, location and guest count to check relevant hire stock.",
     "availabilityDefault": "42 products checked for 12/09/2026–14/09/2026 · 80 guests · 3000"
   },
+  "eventTypes": [
+    "Wedding or engagement",
+    "Birthday or private party",
+    "Corporate event",
+    "Outdoor garden party"
+  ],
+  "categories": [
+    ["Chairs", "Seating", "/images/chairs-product.png"],
+    ["Tables", "Dining & bar", "/images/tables-product.png"],
+    ["Marquees", "Cover & shelter", "/images/marquee-product.png"],
+    ["Lighting", "Ambient & festoon", "/images/lighting-product.png"],
+    ["Tableware", "Linen, cutlery, glass", "/images/tableware-product.png"],
+    ["Décor", "Arbours & styling", "/images/decor-product.png"],
+    ["Flooring & staging", "Dance floors, stages", "/images/flooring-product.png"],
+    ["Lounge & bar", "Sofas & bar counters", "/images/lounge-product.png"]
+  ],
   "subcategories": [
     ["Chairs", "Seating", "/images/chairs-product.png"],
     ["Tables", "Dining & bar", "/images/tables-product.png"],
@@ -37,7 +58,7 @@
     "ctaPrimary": "Get a tailored quote",
     "ctaSecondary": "Talk to our team"
   },
-  "products": [
+  "coreHireProducts": [
     {
       "slug": "natural-bentwood-chair",
       "name": "Natural Bentwood Chair",
@@ -89,6 +110,60 @@
       "capacity": "Up to 70 seated / 90 standing",
       "finish": "Anodised aluminium frame",
       "minimum": "Includes setup crew"
+    }
+  ],
+  "additionalHireProducts": [
+    {
+      "slug": "white-tiffany-chair",
+      "name": "White Tiffany Chair",
+      "category": "Chairs",
+      "price": "$5.50 each",
+      "summary": "Classic Chiavari style seating with padded white cushion.",
+      "image": "/images/chairs-product.png",
+      "description": "Lightweight hardwood construction with scratch-resistant lacquer finish. Popular for formal receptions.",
+      "dimensions": "40cm W × 40cm D × 92cm H",
+      "capacity": "1 person",
+      "finish": "Gloss White",
+      "minimum": "10 units"
+    },
+    {
+      "slug": "rustic-timber-trestle",
+      "name": "2.4m Rustic Timber Trestle Table",
+      "category": "Tables",
+      "price": "$42.00 each",
+      "summary": "Feature solid wood table. No linen required.",
+      "image": "/images/tables-product.png",
+      "description": "Stained solid pine dining table designed to be displayed without tablecloths.",
+      "dimensions": "240cm L × 100cm W × 76cm H",
+      "capacity": "8 to 10 guests",
+      "finish": "Dark Walnut Stain",
+      "minimum": "1 unit"
+    },
+    {
+      "slug": "crystal-cut-glassware-set",
+      "name": "Crystal-Cut Glassware Trio (Set of 10)",
+      "category": "Tableware",
+      "price": "$18.50 per set",
+      "summary": "Water tumbler, wine glass, and champagne flute set.",
+      "image": "/images/tableware-product.png",
+      "description": "Vintage pressed pattern glass suitable for fine dining setup. Commercial washed before dispatch.",
+      "dimensions": "Standard barware sizes",
+      "capacity": "10 place settings",
+      "finish": "Clear Pressed Glass",
+      "minimum": "3 sets"
+    },
+    {
+      "slug": "velvet-lounge-couch",
+      "name": "Emerald Velvet 3-Seater Sofa",
+      "category": "Lounge & bar",
+      "price": "$180.00 each",
+      "summary": "Plush accent seating for cocktail areas and photo spots.",
+      "image": "/images/lounge-product.png",
+      "description": "Deep emerald green velvet sofa with brushed gold brass legs.",
+      "dimensions": "210cm W × 85cm D × 78cm H",
+      "capacity": "3 guests",
+      "finish": "Emerald Velvet",
+      "minimum": "1 unit"
     }
   ]
 }

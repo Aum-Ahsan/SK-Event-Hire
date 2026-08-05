@@ -1,27 +1,26 @@
 "use client";
 
+import React from "react";
+import siteData from "@/data/site.json";
+import { CONFIG } from "@/config/config";
+
 export function PublicHeader({ active = "" }: { active?: string }) {
-  const links = [
-    ["Home", "/"],
-    ["Hire Products", "/products"],
-    ["Event Planning", "/planning"],
-    ["Packages", "/packages"],
-    ["Gallery", "/gallery"],
-    ["About", "/about"],
-    ["Blog", "/blog"],
-    ["Contact", "/contact"],
-  ];
+  const { site } = siteData;
+  const links = site.headerNav.map((item) => [item.label, item.href]);
+
   return (
     <>
       <div className="announcement">
-        Melbourne event hire · Friendly local support{" "}
-        <span>Call 03 9000 0000 · Get help</span>
+        {site.announcement.text}{" "}
+        <a href={site.announcement.href} className="announcement-link">
+          {site.announcement.callout}
+        </a>
       </div>
       <header className="public-header">
         <a className="public-brand" href="/">
           <span>SK</span>
           <b>
-            EVENT HIRE<small>EVERYTHING FOR YOUR EVENT</small>
+            EVENT HIRE<small>{site.motto}</small>
           </b>
         </a>
         <nav>
@@ -55,9 +54,11 @@ export function PublicHeader({ active = "" }: { active?: string }) {
                   {x[0]}
                 </a>
               ))}
-              <a href="/compare">Compare products</a>
-              <a href="/collections">Event collections</a>
-              <a href="/sign-in">Customer sign in</a>
+              {site.mobileExtraNav.map((extra) => (
+                <a href={extra.href} key={extra.label}>
+                  {extra.label}
+                </a>
+              ))}
             </div>
           </details>
         </div>

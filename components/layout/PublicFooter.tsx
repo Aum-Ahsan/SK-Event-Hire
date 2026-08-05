@@ -1,85 +1,63 @@
 "use client";
 
+import React from "react";
+import siteData from "@/data/site.json";
+import { CONFIG } from "@/config/config";
+
 export function PublicFooter() {
+  const { footer, tagline } = siteData.site;
+
   return (
     <footer className="public-footer">
       <div className="footer-inner">
         <div className="footer-about">
-          <b className="footer-column-title">Event Hire Details</b>
+          <b className="footer-column-title">{footer.aboutTitle}</b>
           <a className="public-brand inverse" href="/">
             <span>SK</span>
             <b>
-              EVENT HIRE<small>Melbourne event equipment & planning</small>
+              EVENT HIRE<small>{tagline}</small>
             </b>
           </a>
-          <p>
-            Professionally prepared furniture, marquees, tableware, lighting
-            and décor with practical delivery, setup and collection support.
-          </p>
-          <small>
-            Indicative website pricing is in AUD and includes GST unless stated
-            otherwise. Final availability, labour and transport appear in your
-            quotation.
-          </small>
+          <p>{footer.aboutDescription}</p>
+          <small>{footer.disclaimer}</small>
         </div>
-        <div className="footer-links">
-          <b>Discover</b>
-          <a href="/products">Product catalogue</a>
-          <a href="/compare">Compare products</a>
-          <a href="/collections">Event collections</a>
-          <a href="/packages">Hire packages</a>
-          <a href="/request-quote">Request a quote</a>
-        </div>
-        <div className="footer-links">
-          <b>Inspiration</b>
-          <a href="/planning">Planning services</a>
-          <a href="/gallery">Gallery & case studies</a>
-          <a href="/reviews">Customer reviews</a>
-          <a href="/blog">Planning resources</a>
-          <a href="/about">About us</a>
-        </div>
-        <div className="footer-links">
-          <b>Help</b>
-          <a href="/contact">Contact & service areas</a>
-          <a href="/help">Help centre</a>
-          <a href="/rental-terms">Rental terms</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/sitemap">Sitemap</a>
-        </div>
+
+        {footer.columns.map((col) => (
+          <div className="footer-links" key={col.title}>
+            <b>{col.title}</b>
+            {col.links.map((link) => (
+              <a href={link.href} key={link.label}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+        ))}
+
         <div className="footer-connect">
           <section>
-            <b>Follow Us</b>
+            <b>{footer.socialTitle}</b>
             <nav aria-label="Social media">
-              <a href="#instagram" aria-label="Instagram">
-                ◎
-              </a>
-              <a href="#facebook" aria-label="Facebook">
-                f
-              </a>
-              <a href="#pinterest" aria-label="Pinterest">
-                p
-              </a>
-              <a href="#youtube" aria-label="YouTube">
-                ▶
-              </a>
+              {footer.socialLinks.map((social) => (
+                <a href={social.href} aria-label={social.name} key={social.name}>
+                  {social.icon}
+                </a>
+              ))}
             </nav>
           </section>
           <section>
-            <b>Payment Methods</b>
+            <b>{footer.paymentTitle}</b>
             <div className="payment-marks" aria-label="Accepted payment methods">
-              <span>VISA</span>
-              <span>Mastercard</span>
-              <span>AMEX</span>
-              <span>Apple Pay</span>
+              {footer.paymentMethods.map((method) => (
+                <span key={method}>{method}</span>
+              ))}
             </div>
-            <small>
-              Secure online card payments and approved bank transfer options.
-            </small>
+            <small>{footer.paymentNote}</small>
           </section>
         </div>
+
         <div className="footer-bottom">
-          <span>© 2026 SK Event Hire. All rights reserved.</span>
-          <span>Melbourne, Victoria · Prices shown in AUD</span>
+          <span>{footer.copyright}</span>
+          <span>{footer.locationTag}</span>
         </div>
       </div>
     </footer>
