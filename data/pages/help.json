@@ -1,0 +1,25 @@
+{
+  "hero": {
+    "kicker": "SK EVENT HIRE HELP CENTRE",
+    "title": "How can we help?",
+    "subtitle": "Search common questions, browse topics or contact our event hire team."
+  },
+  "topics": {
+    "kicker": "START BY TOPIC",
+    "title": "Browse help topics",
+    "subtitle": "Choose a topic to find the right guidance quickly."
+  },
+  "helpTopics": [
+    ["Quotes & availability", "How quotes work, holding stock and validity", "booking-article"],
+    ["Delivery & collection", "Timing windows, access checks and vehicle requirements", "delivery-help"],
+    ["Booking changes", "Adding items, date updates and quantity changes", "booking-article"],
+    ["Payments & bond", "Deposits, payment options and security bond release", "booking-article"],
+    ["Cancellations & refunds", "Policy terms, notice periods and refund processing", "booking-article"],
+    ["Equipment care & safety", "Safe use, weather guidelines and return condition", "booking-article"]
+  ],
+  "supportForm": {
+    "kicker": "STILL NEED HELP?",
+    "title": "Contact customer support",
+    "subtitle": "Our Melbourne team replies during business hours. For urgent delivery questions, call 03 9000 0000."
+  }
+}

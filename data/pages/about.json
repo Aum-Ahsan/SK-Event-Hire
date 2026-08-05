@@ -1,0 +1,13 @@
+{
+  "about": {
+    "title": "Events feel easier with the right support.",
+    "eyebrow": "ABOUT SK EVENT HIRE",
+    "text": "SK Event Hire provides quality event equipment and practical planning help for celebrations across Melbourne and Victoria.",
+    "image": "/images/warehouse-team.png",
+    "items": [
+      ["Prepared for real events", "Cleaned, checked and commercial-ready equipment."],
+      ["Venue-aware logistics", "Access, timing and surface checks before event day."],
+      ["Clear communication", "Upfront pricing, no hidden fees and easy changes."]
+    ]
+  }
+}

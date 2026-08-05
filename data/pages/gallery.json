@@ -1,0 +1,14 @@
+{
+  "hero": {
+    "kicker": "REAL EVENT INSPIRATION",
+    "title": "Ideas brought to life.",
+    "subtitle": "Explore real Melbourne celebrations and see how furniture, lighting, marquees and practical planning came together."
+  },
+  "tags": ["All", "Wedding", "Outdoor", "Warm lighting"],
+  "showcaseCards": [
+    { "slug": "warm-timber-reception", "title": "Warm timber outdoor reception", "meta": "Richmond · 80 guests", "details": "Bentwood seating, festoon lighting canopy and solid timber tables.", "image": "/images/hero-event.png", "tags": ["Wedding", "Outdoor", "Warm lighting"] },
+    { "slug": "marquee-dining", "title": "Clearspan marquee wedding dining", "meta": "Yarra Valley · 120 guests", "details": "6m clearspan structure with round banquet dining setup.", "image": "/images/marquee-product.png", "tags": ["Wedding", "Marquee"] },
+    { "slug": "backyard-birthday", "title": "Intimate garden milestone birthday", "meta": "Carlton · 45 guests", "details": "Casual lounge seating, high bars and ambient festoon lighting.", "image": "/images/lounge-product.png", "tags": ["Birthday", "Outdoor", "Warm lighting"] },
+    { "slug": "corporate-presentation", "title": "Product launch presentation stage", "meta": "Docklands · 200 guests", "details": "Modular staging, black banquet seating and directional spotlights.", "image": "/images/flooring-product.png", "tags": ["Corporate"] }
+  ]
+}

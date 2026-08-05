@@ -1,0 +1,11 @@
+{
+  "hero": {
+    "kicker": "PRODUCT COMPARISON",
+    "title": "Compare the details that matter.",
+    "subtitle": "Review up to four products side by side, then open a product to select dates, variant and quantity."
+  },
+  "actions": {
+    "addProduct": "＋ Add or replace product",
+    "requestQuote": "Request quote for selected items"
+  }
+}

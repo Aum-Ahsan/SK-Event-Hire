@@ -1,0 +1,78 @@
+{
+  "hero": {
+    "kicker": "CONTACT & SERVICE AREA",
+    "title": "Let’s plan your event",
+    "subtitle": "Tell us what you’re planning and we’ll help with products, quantities, timing and logistics.",
+    "cta1": "Send an enquiry →",
+    "cta2": "Check your area",
+    "badge": "✓ Friendly Melbourne event hire support"
+  },
+  "contactOptions": {
+    "kicker": "CHOOSE HOW TO START",
+    "title": "How would you like to get in touch?",
+    "items": [
+      ["CALL US", "Prefer to talk?", "03 9000 0000", "tel:0390000000"],
+      ["EMAIL US", "Send the details", "hello@skeventhire.com.au", "mailto:hello@skeventhire.com.au"],
+      ["VISIT OR COLLECT", "By appointment", "Keilor Park, Melbourne", "#location"],
+      ["SERVICE AREA", "Plan your event", "Check postcode & delivery", "#delivery-area"]
+    ]
+  },
+  "formSection": {
+    "kicker": "EVENT ENQUIRY",
+    "title": "Tell us what you know",
+    "subtitle": "Required fields are marked with *. We validate your contact, event, address and service details before submission.",
+    "step1": "Your contact details",
+    "step2": "About your event",
+    "step3": "Equipment and support",
+    "step4": "Attachments and consent"
+  },
+  "deliveryArea": {
+    "kicker": "DELIVERY COVERAGE",
+    "title": "Do we deliver to your event?",
+    "subtitle": "Enter your suburb or postcode. Final transport pricing depends on access, crew and timing.",
+    "placeholder": "3121",
+    "buttonText": "Check area"
+  },
+  "location": {
+    "kicker": "VISIT US IN MELBOURNE",
+    "title": "Find us and plan your collection",
+    "address": "SK Event Hire collection point",
+    "addressSub": "Keilor Park VIC 3042 · Appointment required",
+    "steps": [
+      ["1", "Confirm collection"],
+      ["2", "Parking and arrival"],
+      ["3", "Loading and vehicle suitability"],
+      ["4", "After-hours support"]
+    ]
+  },
+  "tradingHours": {
+    "kicker": "OPENING HOURS",
+    "title": "Trading and collection hours",
+    "subtitle": "Collection and return appointments are confirmed with your booking.",
+    "schedule": [
+      ["Monday–Friday", "9:00am–4:00pm"],
+      ["Saturday", "By confirmed appointment"],
+      ["Sunday", "Closed unless event support is contracted"],
+      ["Public holidays and special events", "Times vary and are confirmed in advance."]
+    ]
+  },
+  "faqs": {
+    "kicker": "BEFORE YOU CONTACT US",
+    "title": "Frequently asked questions",
+    "items": [
+      { "question": "How far in advance should I enquire?", "answer": "Contact us as soon as your date is known. Availability, access, crew and transport are confirmed in your quotation." },
+      { "question": "Can I collect my order?", "answer": "Eligible furniture and equipment can be collected by appointment from our Keilor Park warehouse." },
+      { "question": "Is there a minimum hire?", "answer": "Minimum hire amounts apply to delivered orders based on location and timing." },
+      { "question": "How much should I budget?", "answer": "Event packages start from $680. We provide itemised quotes tailored to your guest count." },
+      { "question": "What is the service area delivery cost?", "answer": "Metropolitan delivery starts from $240 and is calculated on distance and access." },
+      { "question": "What if my venue is regional?", "answer": "We deliver across Victoria for custom event scopes upon request." }
+    ]
+  },
+  "bottomCta": {
+    "kicker": "STILL NOT SURE?",
+    "title": "Not sure what you need?",
+    "subtitle": "Send a simple message and our team will recommend the next step.",
+    "cta1": "Send a simple email",
+    "cta2": "Call our team"
+  }
+}

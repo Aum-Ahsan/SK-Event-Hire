@@ -1,0 +1,35 @@
+{
+  "hero": {
+    "kicker": "CURATED EVENT COLLECTIONS",
+    "title": "Shop by event",
+    "weddingTitle": "Wedding hire collection",
+    "subtitle": "Browse coordinated products and editable packages selected around the type of event you are planning.",
+    "weddingSubtitle": "Build a coordinated wedding from ceremony seating to reception dining, lighting and late-night lounge areas."
+  },
+  "collections": [
+    {
+      "name": "Weddings",
+      "subtitle": "Ceremony, reception, dining and dance-floor essentials.",
+      "image": "/images/hero-event.png",
+      "href": "/collection-weddings"
+    },
+    {
+      "name": "Birthdays & parties",
+      "subtitle": "Flexible furniture, bar, lighting and styling pieces.",
+      "image": "/images/lounge-product.png",
+      "href": "/packages"
+    },
+    {
+      "name": "Corporate events",
+      "subtitle": "Presentation, dining, networking and branded-event equipment.",
+      "image": "/images/tables-product.png",
+      "href": "/packages"
+    },
+    {
+      "name": "Outdoor events",
+      "subtitle": "Marquees, flooring, weather walls, lighting and heaters.",
+      "image": "/images/marquee-product.png",
+      "href": "/packages"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "hero": {
+    "kicker": "VERIFIED CUSTOMER REVIEWS",
+    "title": "Real events. Honest experiences.",
+    "subtitle": "Read feedback from customers who hired furniture, marquees, lighting and complete event support from SK Event Hire."
+  },
+  "postEvent": {
+    "kicker": "HIRED WITH SK EVENT HIRE?",
+    "title": "Share your event feedback",
+    "text": "Every review helps future event hosts choose the right equipment, layout and service level."
+  },
+  "publicReviews": [
+    { "name": "Sarah & Mark", "location": "Richmond VIC", "rating": 5, "title": "Spotless chairs and perfectly timed delivery", "text": "The bentwood chairs arrived clean, stacked neatly and right on time. SK made our garden wedding logistics completely stress-free.", "product": "80 × Natural Bentwood Chairs", "image": "/images/chairs-product.png", "event": "Wedding" },
+    { "name": "David Chen", "location": "Docklands VIC", "rating": 5, "title": "Professional corporate stage setup", "text": "Communication was excellent from the initial quote through to pack-down. Stage modules were pristine.", "product": "Stage & Banquet Seating Package", "image": "/images/flooring-product.png", "event": "Corporate" },
+    { "name": "Elena Rostova", "location": "Carlton VIC", "rating": 5, "title": "Transformed our backyard for 50th birthday", "text": "The festoon lighting and lounge furniture created a gorgeous atmosphere. Highly recommend SK Event Hire!", "product": "Festoon Lighting & Velvet Lounge", "image": "/images/lighting-product.png", "event": "Birthday" }
+  ]
+}

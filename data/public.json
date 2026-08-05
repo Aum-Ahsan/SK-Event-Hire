@@ -1,0 +1,21 @@
+{
+  "showcaseCards": [
+    { "slug": "warm-timber-reception", "title": "Warm timber outdoor reception", "meta": "Richmond · 80 guests", "details": "Bentwood seating, festoon lighting canopy and solid timber tables.", "image": "/images/hero-event.png", "tags": ["Wedding", "Outdoor", "Warm lighting"] },
+    { "slug": "marquee-dining", "title": "Clearspan marquee wedding dining", "meta": "Yarra Valley · 120 guests", "details": "6m clearspan structure with round banquet dining setup.", "image": "/images/marquee-product.png", "tags": ["Wedding", "Marquee"] },
+    { "slug": "backyard-birthday", "title": "Intimate garden milestone birthday", "meta": "Carlton · 45 guests", "details": "Casual lounge seating, high bars and ambient festoon lighting.", "image": "/images/lounge-product.png", "tags": ["Birthday", "Outdoor", "Warm lighting"] },
+    { "slug": "corporate-presentation", "title": "Product launch presentation stage", "meta": "Docklands · 200 guests", "details": "Modular staging, black banquet seating and directional spotlights.", "image": "/images/flooring-product.png", "tags": ["Corporate"] }
+  ],
+  "publicReviews": [
+    { "name": "Sarah & Mark", "location": "Richmond VIC", "rating": 5, "title": "Spotless chairs and perfectly timed delivery", "text": "The bentwood chairs arrived clean, stacked neatly and right on time. SK made our garden wedding logistics completely stress-free.", "product": "80 × Natural Bentwood Chairs", "image": "/images/chairs-product.png", "event": "Wedding" },
+    { "name": "David Chen", "location": "Docklands VIC", "rating": 5, "title": "Professional corporate stage setup", "text": "Communication was excellent from the initial quote through to pack-down. Stage modules were pristine.", "product": "Stage & Banquet Seating Package", "image": "/images/flooring-product.png", "event": "Corporate" },
+    { "name": "Elena Rostova", "location": "Carlton VIC", "rating": 5, "title": "Transformed our backyard for 50th birthday", "text": "The festoon lighting and lounge furniture created a gorgeous atmosphere. Highly recommend SK Event Hire!", "product": "Festoon Lighting & Velvet Lounge", "image": "/images/lighting-product.png", "event": "Birthday" }
+  ],
+  "helpTopics": [
+    ["Quotes & availability", "How quotes work, holding stock and validity", "booking-article"],
+    ["Delivery & collection", "Timing windows, access checks and vehicle requirements", "delivery-help"],
+    ["Booking changes", "Adding items, date updates and quantity changes", "booking-article"],
+    ["Payments & bond", "Deposits, payment options and security bond release", "booking-article"],
+    ["Cancellations & refunds", "Policy terms, notice periods and refund processing", "booking-article"],
+    ["Equipment care & safety", "Safe use, weather guidelines and return condition", "booking-article"]
+  ]
+}

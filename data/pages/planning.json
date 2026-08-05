@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "kicker": "EVENT PLANNING & CONSULTATION",
+    "title": "Your event, thoughtfully planned.",
+    "subtitle": "From product choices and quantities to delivery, setup and event-day details, our Melbourne team helps turn your ideas into one practical plan.",
+    "pricePill": "FROM $120 · CLEAR SCOPE BEFORE YOU COMMIT"
+  },
+  "supportChoice": {
+    "kicker": "CHOOSE YOUR SUPPORT",
+    "title": "Select the planning help you need",
+    "subtitle": "Whether you just need stock quantities checked or a full on-site coordinator."
+  },
+  "supportOptions": [
+    ["Equipment advice", "Products, quantities and practical alternatives."],
+    ["Styling direction", "A coordinated visual direction for furniture, linen and décor."],
+    ["Venue & logistics", "Access, delivery, setup, pack-down and weather planning."],
+    ["On-site coordination", "A clear supplier and event-day handover plan."],
+    ["Full event plan", "One connected plan from the first conversation to event day."]
+  ],
+  "teamSection": {
+    "kicker": "MEET YOUR PLANNING TEAM",
+    "title": "Meet the people behind the plan"
+  },
+  "planningCta": {
+    "kicker": "READY TO PLAN?",
+    "title": "Let’s turn the details into a clear plan."
+  }
+}
