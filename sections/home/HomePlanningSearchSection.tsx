@@ -35,9 +35,11 @@ export function HomePlanningSearchSection() {
         </div>
       </section>
 
-      <div className="search-substrip-text">
-        {homeData.search.substrip}
-      </div>
+      {homeData.search.substrip ? (
+        <div className="search-substrip-text">
+          {homeData.search.substrip}
+        </div>
+      ) : null}
     </>
   );
 }

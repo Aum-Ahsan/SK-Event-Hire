@@ -16,7 +16,7 @@
       "text": "Plan my event",
       "href": "/request-quote"
     },
-    "image": "/images/hero-event.png"
+    "image": "/images/hero-marquee-event.png"
   },
   "search": {
     "title": "What are you planning?",
@@ -30,8 +30,8 @@
     "defaultGuestCount": "",
     "buttonText": "Check availability",
     "buttonHref": "/products",
-    "note": "No payment required. Availability and delivery are confirmed before your booking is approved."
-    
+    "note": "No payment required. Availability and delivery are confirmed before your booking is approved.",
+    "substrip": "Reliable equipment. Clear pricing. Friendly local support."
   },
   "miniBenefits": [
     {

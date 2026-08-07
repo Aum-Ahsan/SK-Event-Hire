@@ -7,73 +7,100 @@
     "email": "hello@skeventhire.com.au",
     "location": "Keilor Park, Melbourne VIC",
     "announcement": {
-      "text": "Melbourne event hire · Friendly local support",
+      "text": "Melbourne event hire • Friendly local support",
       "callout": "Call 03 9000 0000 · Get help",
       "href": "/contact"
     },
     "headerNav": [
-      { "label": "Home", "href": "/" },
-      { "label": "Hire Products", "href": "/products" },
-      { "label": "Event Planning", "href": "/planning" },
-      { "label": "Packages", "href": "/packages" },
-      { "label": "Gallery", "href": "/gallery" },
-      { "label": "About", "href": "/about" },
-      { "label": "Blog", "href": "/blog" },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Hire Products",
+        "href": "/products"
+      },
+      {
+        "label": "Event Planning",
+        "href": "/planning"
+      },
+      {
+        "label": "Packages",
+        "href": "/packages"
+      },
+      {
+        "label": "Gallery",
+        "href": "/gallery"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
     "mobileExtraNav": [
-      { "label": "Compare products", "href": "/compare" },
-      { "label": "Event collections", "href": "/collections" },
-      { "label": "Customer sign in", "href": "/sign-in" }
+      {
+        "label": "Compare products",
+        "href": "/compare"
+      },
+      {
+        "label": "Event collections",
+        "href": "/collections"
+      },
+      {
+        "label": "Customer sign in",
+        "href": "/sign-in"
+      }
     ],
     "footer": {
-      "aboutTitle": "Event Hire Details",
-      "aboutDescription": "Professionally prepared furniture, marquees, tableware, lighting and décor with practical delivery, setup and collection support.",
-      "disclaimer": "Indicative website pricing is in AUD and includes GST unless stated otherwise. Final availability, labour and transport appear in your quotation.",
+      "brandDescription": "Friendly event hire across Melbourne.",
       "columns": [
         {
-          "title": "Discover",
+          "title": "Hire products",
           "links": [
-            { "label": "Product catalogue", "href": "/products" },
-            { "label": "Compare products", "href": "/compare" },
-            { "label": "Event collections", "href": "/collections" },
-            { "label": "Hire packages", "href": "/packages" },
-            { "label": "Request a quote", "href": "/request-quote" }
+            { "label": "Seating", "href": "/products?cat=chairs" },
+            { "label": "Tables", "href": "/products?cat=tables" },
+            { "label": "Marquees", "href": "/products?cat=marquees" },
+            { "label": "Lighting & sound", "href": "/products?cat=lighting" }
           ]
         },
         {
-          "title": "Inspiration",
+          "title": "Planning",
           "links": [
-            { "label": "Planning services", "href": "/planning" },
-            { "label": "Gallery & case studies", "href": "/gallery" },
-            { "label": "Customer reviews", "href": "/reviews" },
-            { "label": "Planning resources", "href": "/blog" },
-            { "label": "About us", "href": "/about" }
+            { "label": "Event planning", "href": "/planning" },
+            { "label": "Packages", "href": "/packages" },
+            { "label": "Gallery", "href": "/gallery" },
+            { "label": "How it works", "href": "/guidance" }
           ]
         },
         {
-          "title": "Help",
+          "title": "Customer help",
           "links": [
-            { "label": "Contact & service areas", "href": "/contact" },
-            { "label": "Help centre", "href": "/help" },
-            { "label": "Rental terms", "href": "/rental-terms" },
-            { "label": "Privacy", "href": "/privacy" },
-            { "label": "Sitemap", "href": "/sitemap" }
+            { "label": "Delivery & pickup", "href": "/contact#delivery" },
+            { "label": "Payments", "href": "/help#payments" },
+            { "label": "FAQs", "href": "/help" },
+            { "label": "Contact", "href": "/contact" }
+          ]
+        },
+        {
+          "title": "Company",
+          "links": [
+            { "label": "About us", "href": "/about" },
+            { "label": "Blog", "href": "/blog" },
+            { "label": "Terms", "href": "/rental-terms" },
+            { "label": "Privacy", "href": "/privacy" }
           ]
         }
       ],
-      "socialTitle": "Follow Us",
-      "socialLinks": [
-        { "name": "Instagram", "icon": "◎", "href": "#instagram" },
-        { "name": "Facebook", "icon": "f", "href": "#facebook" },
-        { "name": "Pinterest", "icon": "p", "href": "#pinterest" },
-        { "name": "YouTube", "icon": "▶", "href": "#youtube" }
-      ],
-      "paymentTitle": "Payment Methods",
-      "paymentMethods": ["VISA", "Mastercard", "AMEX", "Apple Pay"],
-      "paymentNote": "Secure online card payments and approved bank transfer options.",
       "copyright": "© 2026 SK Event Hire. All rights reserved.",
-      "locationTag": "Melbourne, Victoria · Prices shown in AUD"
+      "locationTag": "Melbourne, Victoria"
     },
     "seo": {
       "defaultTitle": "SK Event Hire | Melbourne Event Furniture, Marquees & Styling",

@@ -2,7 +2,6 @@
 
 import React from "react";
 import siteData from "@/data/site.json";
-import { CONFIG } from "@/config/config";
 
 export function PublicHeader({ active = "" }: { active?: string }) {
   const { site } = siteData;
@@ -10,59 +9,68 @@ export function PublicHeader({ active = "" }: { active?: string }) {
 
   return (
     <>
-      <div className="announcement">
-        {site.announcement.text}{" "}
-        <a href={site.announcement.href} className="announcement-link">
-          {site.announcement.callout}
-        </a>
+      <div className="announcement-bar-strip">
+        <div className="announcement-inner">
+          <span className="announcement-text">{site.announcement.text}</span>
+          <a href={site.announcement.href} className="announcement-link">
+            {site.announcement.callout}
+          </a>
+        </div>
       </div>
-      <header className="public-header">
-        <a className="public-brand" href="/">
-          <span>SK</span>
-          <b>
-            EVENT HIRE<small>{site.motto}</small>
-          </b>
-        </a>
-        <nav>
-          {links.map((x) => (
-            <a
-              className={x[0] === active ? "nav-active" : ""}
-              aria-current={x[0] === active ? "page" : undefined}
-              href={x[1]}
-              key={x[0]}
-            >
-              {x[0]}
-            </a>
-          ))}
-        </nav>
-        <div>
-          <a className="icon-link" href="/search" aria-label="Search">
-            ⌕
+      <header className="public-header-strip">
+        <div className="public-header-inner">
+          <a className="public-brand" href="/">
+            <span className="brand-logo-badge">SK</span>
+            <div className="brand-title-wrap">
+              <b>SK Event Hire</b>
+              <small>Everything for your event</small>
+            </div>
           </a>
-          <a className="icon-link" href="/basket" aria-label="Basket">
-            Bag <sup>3</sup>
-          </a>
-          <details className="mobile-menu">
-            <summary aria-label="Open navigation">☰</summary>
-            <div>
-              {links.map((x) => (
+          <nav>
+            {links.map((x) => {
+              const isActive = x[0] === active || (active === "" && x[0] === "Hire Products");
+              return (
                 <a
-                  className={x[0] === active ? "nav-active" : ""}
+                  className={isActive ? "nav-active" : ""}
+                  aria-current={isActive ? "page" : undefined}
                   href={x[1]}
                   key={x[0]}
                 >
                   {x[0]}
                 </a>
-              ))}
-              {site.mobileExtraNav.map((extra) => (
-                <a href={extra.href} key={extra.label}>
-                  {extra.label}
-                </a>
-              ))}
-            </div>
-          </details>
+              );
+            })}
+          </nav>
+          <div className="header-action-group">
+            <a className="icon-action-btn search-btn" href="/search" aria-label="Search">
+              ⌕
+            </a>
+            <a className="icon-action-btn bag-btn" href="/basket" aria-label="Basket">
+              Bag <span className="bag-count">2</span>
+            </a>
+            <details className="mobile-menu">
+              <summary aria-label="Open navigation">☰</summary>
+              <div>
+                {links.map((x) => (
+                  <a
+                    className={x[0] === active ? "nav-active" : ""}
+                    href={x[1]}
+                    key={x[0]}
+                  >
+                    {x[0]}
+                  </a>
+                ))}
+                {site.mobileExtraNav.map((extra) => (
+                  <a href={extra.href} key={extra.label}>
+                    {extra.label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          </div>
         </div>
       </header>
     </>
   );
 }
+
