@@ -68,7 +68,13 @@ export const helpTopics: [string, string, string][] = (helpData.helpTopics || []
 export const guides: [string, string, string][] = (blogData.guides || []) as [string, string, string][];
 
 export const genericPages = {
-  about: aboutData.about,
+  about: {
+    title: aboutData.hero.title,
+    eyebrow: aboutData.hero.kicker,
+    text: aboutData.hero.subtitle,
+    image: aboutData.hero.image,
+    items: [],
+  },
 } as unknown as Record<
   string,
   {

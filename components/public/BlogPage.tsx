@@ -7,95 +7,12 @@ import { Seo } from "@/components/common/Seo";
 import { CONFIG } from "@/config/config";
 import { guides } from "@/lib/data";
 import blogData from "@/data/pages/blog.json";
+import { BlogHeroSection } from "@/sections/blog/BlogHeroSection";
+import { BlogFeaturedSection } from "@/sections/blog/BlogFeaturedSection";
+import { BlogGridSection } from "@/sections/blog/BlogGridSection";
+import { BlogArticlePage } from "./BlogArticlePage";
 
-export function BlogArticlePage() {
-  return (
-    <div className="public-site blog-resource article-detail">
-      <PublicHeader active="Blog" />
-      <main>
-        <div className="detail-back">
-          <a href="/blog">← Back to planning guides</a>
-        </div>
-        <article className="guide-article">
-          <header>
-            <div>
-              <span>EVENT PLANNING GUIDE</span>
-              <h1>How Many Tables and Chairs Do I Need?</h1>
-              <p>
-                A practical guide to calculating event seating and table quantities
-                without crowding the room.
-              </p>
-              <small>
-                By SK Event Hire planning team · Updated 24 July 2026 · 8 minute
-                read
-              </small>
-            </div>
-            <img
-              src="/images/marquee-product.png"
-              alt="Marquee table layout example"
-            />
-          </header>
-          <div className="article-layout">
-            <aside>
-              <b>In this guide</b>
-              {[
-                "Start with your event style",
-                "Estimate chair quantities",
-                "Estimate table quantities",
-                "Compare layouts",
-                "Space and access",
-              ].map((x, i) => (
-                <a href={`#guide-${i + 1}`} key={x}>
-                  {i + 1}. {x}
-                </a>
-              ))}
-              <a href="/request-quote">Get planning help</a>
-            </aside>
-            <div className="article-copy">
-              <p>
-                You can calculate a reliable starting quantity using your confirmed
-                guest count, event format and the way each space will be used.
-              </p>
-               architectural blockquote example
-              <blockquote>
-                <b>Quick planning rule</b> Start with one chair per seated guest, then
-                add only the furniture required by each distinct event zone.
-              </blockquote>
-              {[
-                "Start with your event style",
-                "Estimate chair quantities",
-                "Estimate table quantities",
-                "Compare layout examples",
-                "Space, access and confirmation",
-              ].map((x, i) => (
-                <section id={`guide-${i + 1}`} key={x}>
-                  <h2>
-                    {i + 1}. {x}
-                  </h2>
-                  <p>
-                    Plan this stage against your guest count, venue dimensions,
-                    accessible routes, service paths and the exact hire products
-                    selected.
-                  </p>
-                  {i === 3 && (
-                    <img
-                      src="/images/marquee-product.png"
-                      alt="Example event layout"
-                    />
-                  )}
-                </section>
-              ))}
-              <a className="public-cta" href="/request-quote">
-                Ask us to check your layout →
-              </a>
-            </div>
-          </div>
-        </article>
-      </main>
-      <PublicFooter />
-    </div>
-  );
-}
+export { BlogArticlePage };
 
 export function BlogResourceCentrePage({ article = false }: { article?: boolean }) {
   const [query, setQuery] = useState("");
@@ -120,42 +37,8 @@ export function BlogResourceCentrePage({ article = false }: { article?: boolean 
       />
       <PublicHeader active="Blog" />
       <main>
-        <section className="blog-hero">
-          <div>
-            <span>{blogData.hero.kicker}</span>
-            <h1>{blogData.hero.title}</h1>
-            <p>{blogData.hero.subtitle}</p>
-
-            <label>
-              ⌕
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search planning guides"
-              />
-              <button>Search</button>
-            </label>
-          </div>
-          <img
-            src="/images/tableware-product.png"
-            alt="Elegant event planning notebook and table setting"
-          />
-        </section>
-        <section className="featured-guide editorial-section">
-          <img
-            src="/images/marquee-product.png"
-            alt="Round tables arranged inside a marquee"
-          />
-          <div>
-            <span>EVENT PLANNING</span>
-            <h2>How Many Tables and Chairs Do I Need?</h2>
-            <p>
-              A simple guest-count guide for ceremony, seated dining and cocktail
-              layouts, with practical space and access checks.
-            </p>
-            <a href="/blog-how-many-tables-and-chairs">Read this guide →</a>
-          </div>
-        </section>
+        <BlogHeroSection query={query} setQuery={setQuery} />
+        <BlogFeaturedSection />
         <section className="topic-browser editorial-section">
           <span>BROWSE BY TOPIC</span>
           <h2>Browse planning topics</h2>
@@ -178,32 +61,7 @@ export function BlogResourceCentrePage({ article = false }: { article?: boolean 
             ))}
           </div>
         </section>
-        <section id="latest-guides" className="latest-guides">
-          <div className="editorial-section">
-            <header>
-              <div>
-                <span>LATEST ARTICLES</span>
-                <h2>Latest event guides</h2>
-              </div>
-              <a href="#guide-search">View all guides</a>
-            </header>
-            <div>
-              {filtered.map((g) => (
-                <article key={g[0]}>
-                  <img src={g[2]} alt={g[0]} />
-                  <small>{g[1]}</small>
-                  <h3>{g[0]}</h3>
-                  <p>
-                    Clear, practical advice from the SK Event Hire planning and
-                    operations team.
-                  </p>
-                  <a href="/blog-how-many-tables-and-chairs">Read guide →</a>
-                </article>
-              ))}
-            </div>
-            {!filtered.length && <p>No planning guides match “{query}”.</p>}
-          </div>
-        </section>
+        <BlogGridSection filtered={filtered} query={query} />
         <section id="guide-search" className="guide-search editorial-section">
           <div>
             <span>FIND A GUIDE</span>
@@ -332,3 +190,5 @@ export function BlogResourceCentrePage({ article = false }: { article?: boolean 
     </div>
   );
 }
+
+export { BlogResourceCentrePage as BlogPage };

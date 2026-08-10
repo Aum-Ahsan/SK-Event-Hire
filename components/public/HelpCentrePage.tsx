@@ -3,9 +3,11 @@
 import React, { useState } from "react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
-import { helpTopics } from "@/lib/data";
 import { Field } from "@/components/common/CommonUI";
 import helpData from "@/data/pages/help.json";
+import { HelpHeroSection } from "@/sections/help/HelpHeroSection";
+import { HelpTopicsSection } from "@/sections/help/HelpTopicsSection";
+import { HelpFaqSection } from "@/sections/help/HelpFaqSection";
 
 export function HelpCentrePage() {
   const [query, setQuery] = useState("");
@@ -22,95 +24,11 @@ export function HelpCentrePage() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
     <div className="public-site help-centre">
-      <PublicHeader />
+      <PublicHeader active="Help" />
       <main>
-        <section className="help-hero">
-          <div>
-            <span>{helpData.hero.kicker}</span>
-            <h1>{helpData.hero.title}</h1>
-            <p>{helpData.hero.subtitle}</p>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                jump("search-help");
-              }}
-            >
-              <label>
-                ⌕
-                <input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search help articles, policies or bookings"
-                />
-              </label>
-              <button>Search help</button>
-            </form>
-            <small>Popular: delivery · deposits · returns · cancellations</small>
-          </div>
-          <div className="help-illustration">
-            <i>?</i>
-            <b>⌕</b>
-            <span>HELP</span>
-          </div>
-        </section>
-        <section className="help-topics help-width">
-          <header>
-            <span>START BY TOPIC</span>
-            <h2>Browse help topics</h2>
-            <p>Choose a topic to find the right guidance quickly.</p>
-          </header>
-          <div>
-            {helpTopics.map((x, i) => (
-              <button type="button" onClick={() => jump(x[2])} key={x[0]}>
-                <i>
-                  {
-                    ["▤", "◇", "▣", "▱", "↻", "$", "✎", "!", "♡"][i]
-                  }
-                </i>
-                <span>
-                  <b>{x[0]}</b>
-                  <small>{x[1]}</small>
-                </span>
-                <em>＋</em>
-              </button>
-            ))}
-          </div>
-        </section>
-        <section className="popular-help">
-          <div className="help-width">
-            <header>
-              <span>POPULAR QUESTIONS</span>
-              <h2>Frequently asked</h2>
-              <p>Answers to the questions customers ask most often.</p>
-            </header>
-            <div>
-              {[
-                "What is the minimum hire period?",
-                "Can I collect my order?",
-                "What is the bond and when is it returned?",
-                "Can I change quantities after booking?",
-                "What if equipment is damaged?",
-                "How do payments and refunds work?",
-              ].map((q, i) => (
-                <details open={i < 2} key={q}>
-                  <summary>
-                    {q}
-                    <b>＋</b>
-                  </summary>
-                  <p>
-                    {i === 0
-                      ? "Most items have a one-day minimum hire. Your quotation shows the exact hire window and any weekend arrangements."
-                      : "Availability, timing, access and applicable charges are confirmed in your quotation or booking."}
-                  </p>
-                  <a href={i === 0 ? "/rental-terms" : "#booking-article"}>
-                    Read full answer →
-                  </a>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <HelpHeroSection query={query} setQuery={setQuery} onSearch={() => jump("search-help")} />
+        <HelpTopicsSection onJump={jump} />
+        <HelpFaqSection />
         <section id="search-help" className="help-search help-width">
           <div>
             <span>HELP SEARCH</span>

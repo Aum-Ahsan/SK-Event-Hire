@@ -4,21 +4,218 @@
     "description": "Learn about SK Event Hire, our Melbourne team, our commitment to quality commercial event equipment, and venue-aware event logistics.",
     "keywords": "about sk event hire, melbourne event hire company, event equipment warehouse, event team victoria"
   },
-  "about": {
+  "hero": {
+    "kicker": "ABOUT SK EVENT HIRE",
     "title": "Events feel easier with the right support.",
-    "eyebrow": "ABOUT SK EVENT HIRE",
-    "text": "SK Event Hire provides quality event equipment and practical planning help for celebrations across Melbourne and Victoria.",
-    "image": "/images/warehouse-team.png",
+    "subtitle": "SK Event Hire provides dependable event equipment and practical planning help for celebrations across Melbourne.",
+    "badgeTitle": "Equipment prepared for real events",
+    "badgeSubtitle": "Checked · Cleaned · Counted · Packed",
+    "checkText": "Clear guidance from enquiry to collection",
+    "image": "/images/warehouse-team.png"
+  },
+  "story": {
+    "kicker": "OUR STORY",
+    "title": "How SK Event Hire began",
+    "p1": "SK Event Hire was created around a straightforward customer need: event equipment should be easier to understand, easier to organise and properly prepared for the day it is needed.",
+    "p2": "Our purpose is to combine practical hire choices with clear communication—so customers can focus on their guests while the equipment, timing and logistics are carefully planned.",
+    "badgeText": "FROM PREPARATION TO CELEBRATION",
+    "disclaimerTitle": "Founder story content for approval",
+    "disclaimerText": "Founding date, founder biography and company milestones will be published only after the business supplies and approves the final wording and supporting images.",
+    "mainImage": "/images/chairs-product.png",
+    "topImage": "/images/hero-event.png"
+  },
+  "promise": {
+    "kicker": "OUR CUSTOMER PROMISE",
+    "title": "What customers can expect",
+    "subtitle": "Simple standards that guide every conversation, quote and confirmed booking.",
     "items": [
-      ["Prepared for real events", "Cleaned, checked and commercial-ready equipment."],
-      ["Venue-aware logistics", "Access, timing and surface checks before event day."],
-      ["Clear communication", "Upfront pricing, no hidden fees and easy changes."]
-    ],
-    "stats": [
-      { "number": "1,200+", "label": "Successful Events" },
-      { "number": "100%", "label": "Melbourne Covered" },
-      { "number": "15+", "label": "Years Experience" },
-      { "number": "4.9 ★", "label": "Customer Rating" }
+      {
+        "icon": "✨",
+        "title": "Clean, event-ready equipment",
+        "desc": "Every booking follows a documented preparation and return-check process."
+      },
+      {
+        "icon": "💬",
+        "title": "Clear communication",
+        "desc": "We explain what is included, what we still need from you and what happens next."
+      },
+      {
+        "icon": "⏱️",
+        "title": "Realistic timing",
+        "desc": "Delivery, setup and collection windows are confirmed around access and event needs."
+      },
+      {
+        "icon": "📄",
+        "title": "Transparent quotes",
+        "desc": "Products, quantities, logistics and approved fees are itemised before acceptance."
+      },
+      {
+        "icon": "❤️",
+        "title": "Respectful service",
+        "desc": "Your venue, guests, neighbours and access requirements are treated with care."
+      }
     ]
+  },
+  "values": {
+    "kicker": "HOW WE SHOW UP",
+    "title": "The way we work",
+    "subtitle": "Our values are practical behaviours—not just words on a page.",
+    "items": [
+      {
+        "id": "01",
+        "icon": "🔑",
+        "title": "Helpful",
+        "desc": "We translate equipment choices into plain language and practical next steps."
+      },
+      {
+        "id": "02",
+        "icon": "🛡️",
+        "title": "Dependable",
+        "desc": "Confirmed details are carried from quote through preparation, delivery and return."
+      },
+      {
+        "id": "03",
+        "icon": "👁️",
+        "title": "Careful",
+        "desc": "Counts, condition and access notes are checked at the points where they matter."
+      },
+      {
+        "id": "04",
+        "icon": "👥",
+        "title": "Inclusive",
+        "desc": "We ask about accessibility, guest needs and venue constraints without assumptions."
+      },
+      {
+        "id": "05",
+        "icon": "💬",
+        "title": "Straightforward",
+        "desc": "If something needs clarification, approval or a different option, we say so clearly."
+      }
+    ]
+  },
+  "quality": {
+    "kicker": "QUALITY & CLEANING",
+    "title": "Prepared for every booking",
+    "desc": "Equipment moves through a clear preparation cycle before it is allocated to the next event. Items needing further attention stay outside ready-to-hire inventory until reviewed.",
+    "image": "/images/chairs-product.png",
+    "steps": [
+      { "num": 1, "title": "Inspect", "desc": "Check condition against the item standard." },
+      { "num": 2, "title": "Clean", "desc": "Prepare surfaces and textiles using the approved method." },
+      { "num": 3, "title": "Count", "desc": "Match packed quantities to the confirmed booking." },
+      { "num": 4, "title": "Pack", "desc": "Protect items in labelled, reusable transport equipment." },
+      { "num": 5, "title": "Deliver & set up", "desc": "Follow the confirmed access, placement and timing notes." },
+      { "num": 6, "title": "Return inspection", "desc": "Record condition and quantities after collection." },
+      { "num": 7, "title": "Maintain", "desc": "Move items requiring attention out of available inventory." }
+    ]
+  },
+  "safety": {
+    "kicker": "SAFETY & SETUP",
+    "title": "Practical planning for real venues",
+    "desc": "Safe and workable setup starts before the vehicle leaves. We collect the details that affect access, placement, equipment use and weather planning, then keep them with the booking.",
+    "image": "/images/hero-marquee-event.png",
+    "features": [
+      {
+        "icon": "📍",
+        "title": "Site and access questions",
+        "desc": "Entrances, stairs, surfaces, parking, loading windows and contact details."
+      },
+      {
+        "icon": "📋",
+        "title": "Product instructions",
+        "desc": "Relevant use, placement and return information shared with the booking holder."
+      },
+      {
+        "icon": "🛡️",
+        "title": "Setup process",
+        "desc": "Approved items are installed or positioned in line with the confirmed service scope."
+      },
+      {
+        "icon": "☀️",
+        "title": "Weather decisions",
+        "desc": "Outdoor equipment remains subject to suitable conditions, product guidance and venue requirements."
+      }
+    ],
+    "disclaimer": "Final venue capacity, permits and regulated safety requirements remain subject to the venue and appropriately qualified authorities."
+  },
+  "team": {
+    "kicker": "THE PEOPLE BEHIND THE PROCESS",
+    "title": "Meet the people behind your event",
+    "subtitle": "From the first planning conversation to careful packing and setup, every role contributes to a smoother event.",
+    "disclaimer": "Representative role photography is shown in this design. Public staff profiles require business approval and written consent before launch.",
+    "members": [
+      {
+        "kicker": "TEAM PROFILE",
+        "title": "Event planning & customer care",
+        "desc": "Helping customers shape quantities, logistics and practical next steps.",
+        "note": "Real staff name, approved biography, specialty and languages to be added after employment and publicity consent.",
+        "image": "/images/event-planning-hero.png"
+      },
+      {
+        "kicker": "TEAM PROFILE",
+        "title": "Warehouse & quality preparation",
+        "desc": "Inspecting, cleaning, counting and protecting equipment before dispatch.",
+        "note": "Real staff name, approved biography, specialty and languages to be added after employment and publicity consent.",
+        "image": "/images/chairs-product.png"
+      },
+      {
+        "kicker": "TEAM PROFILE",
+        "title": "Delivery & event setup",
+        "desc": "Working from confirmed access and placement notes at the venue.",
+        "note": "Real staff name, approved biography, specialty and languages to be added after employment and publicity consent.",
+        "image": "/images/hero-marquee-event.png"
+      }
+    ]
+  },
+  "serviceArea": {
+    "kicker": "SERVICE AREA",
+    "title": "Local knowledge across Melbourne",
+    "desc": "Our delivery and collection planning considers distance, access, event timing and the equipment required. Enter your suburb with your enquiry for a confirmed service option and logistics quote.",
+    "items": [
+      {
+        "title": "Melbourne service enquiries",
+        "desc": "Availability and fees confirmed against the event address."
+      },
+      {
+        "title": "Pickup by appointment",
+        "desc": "Available only after the pickup location and time are confirmed."
+      },
+      {
+        "title": "Extended-area requests",
+        "desc": "Reviewed individually according to timing, route and booking requirements."
+      }
+    ],
+    "subtext": "Illustrative service map — final operational zones require business approval."
+  },
+  "approach": {
+    "kicker": "OUR WORKING APPROACH",
+    "title": "Hire, reuse and care",
+    "desc": "Hiring allows event equipment to be used repeatedly. Our operational focus is to protect useful inventory, maintain it where appropriate and avoid unnecessary single-use transport materials.",
+    "image": "/images/warehouse-team.png",
+    "features": [
+      {
+        "title": "Care and maintenance",
+        "desc": "Condition issues are recorded and items are reviewed before returning to ready stock."
+      },
+      {
+        "title": "Reusable transport equipment",
+        "desc": "Crates, covers and protective packing are selected for repeated operational use."
+      },
+      {
+        "title": "Cleaning practices",
+        "desc": "Methods are matched to item materials and current business procedures."
+      },
+      {
+        "title": "Sort and reduce waste",
+        "desc": "Operational waste streams and damaged items require documented local processes."
+      }
+    ],
+    "disclaimerTitle": "Verified-claims policy",
+    "disclaimer": "Environmental targets, percentages, certifications and disposal claims will only appear after supporting business evidence is approved."
+  },
+  "cta": {
+    "kicker": "LET'S PLAN THE PRACTICAL DETAILS",
+    "title": "Tell us what you're planning.",
+    "desc": "Share your date, guest count, venue and the equipment you are considering. We'll help organise the next practical step.",
+    "image": "/images/event-planning-hero.png"
   }
 }

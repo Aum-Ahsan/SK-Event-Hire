@@ -9,32 +9,33 @@ import { hireProducts } from "@/lib/data";
 
 export function ProductDetail({ slug }: { slug: string }) {
   const p = hireProducts.find((x) => x.slug === slug) || hireProducts[0];
+  
+  // Gallery images matching screenshot 1
   const gallery = [
     p.image,
     "/images/hero-event.png",
     "/images/warehouse-team.png",
     "/images/tables-product.png",
     "/images/lighting-product.png",
+    "/images/chair-stack.png",
   ];
-  const [selectedImage, setSelectedImage] = useState(gallery[0]);
+  
+  const [activeThumb, setActiveThumb] = useState(0);
+  const [isSaved, setIsSaved] = useState(false);
   const [zoomed, setZoomed] = useState(false);
-  const [finish, setFinish] = useState("White");
-  const [cushion, setCushion] = useState("White");
-  const [size, setSize] = useState("Standard");
-  const [quantity, setQuantity] = useState(40);
+  
+  // Options state matching screenshot 1
+  const [frameFinish, setFrameFinish] = useState("Classic white");
+  const [seatCushion, setSeatCushion] = useState("White");
   const [startDate, setStartDate] = useState("2026-09-12");
   const [returnDate, setReturnDate] = useState("2026-09-14");
-  const [startTime, setStartTime] = useState("16:00");
-  const [returnTime, setReturnTime] = useState("10:00");
-  const [checked, setChecked] = useState(false);
-  const sameCategory = hireProducts.filter(
-    (x) => x.category === p.category && x.slug !== p.slug
-  );
-  const related = [
-    ...sameCategory,
-    ...hireProducts.filter((x) => x.category !== p.category && x.slug !== p.slug),
-  ].slice(0, 10);
-  const colourClass = `variant-${finish.toLowerCase()} size-${size.toLowerCase()} cushion-${cushion.toLowerCase()}`;
+  const [quantity, setQuantity] = useState(40);
+  const [checkedAvailability, setCheckedAvailability] = useState(true);
+  const [activeTab, setActiveTab] = useState("overview");
+  
+  // Compare items selection state
+  const [comparedItems, setComparedItems] = useState<string[]>([p.slug]);
+  
   const dayMs = 24 * 60 * 60 * 1000;
   const rentalDays = Math.max(
     1,
@@ -44,49 +45,60 @@ export function ProductDetail({ slug }: { slug: string }) {
         dayMs
     )
   );
-  const baseDaily =
-    p.category === "Chairs"
-      ? 2
-      : Math.max(2, Number(p.price.replace(/[^0-9.]/g, "")) || 2);
-  const finishMultiplier: Record<string, number> = {
-    White: 1,
-    Gold: 1.25,
-    Black: 1.15,
-    Red: 1.1,
-    Blue: 1.1,
-  };
-  const sizeMultiplier: Record<string, number> = {
-    Kids: 0.75,
-    Small: 0.9,
-    Standard: 1,
-    Large: 1.25,
-  };
-  const cushionMultiplier: Record<string, number> = {
-    White: 1,
-    Ivory: 1.08,
-    Black: 1.05,
-    Red: 1.1,
-    Blue: 1.1,
-  };
-  const unitDaily =
-    baseDaily *
-    finishMultiplier[finish] *
-    sizeMultiplier[size] *
-    cushionMultiplier[cushion];
-  const hireSubtotal = unitDaily * quantity * rentalDays;
-  const bond = hireSubtotal >= 1000 ? 200 : hireSubtotal > 300 ? 100 : 50;
-  const gst = hireSubtotal * 0.1;
-  const total = hireSubtotal + bond + gst;
-  const scrollToSection = (id: string) =>
+
+  const basePrice = 5.50;
+  const finishPriceExtra = frameFinish === "Gold" ? 3.00 : frameFinish === "Black" ? 1.50 : 0;
+  const cushionPriceExtra = seatCushion === "Black" ? 0.50 : 0;
+  const unitRate = basePrice + finishPriceExtra + cushionPriceExtra;
+  const subtotal = unitRate * quantity * rentalDays;
+
+  const scrollToSection = (id: string) => {
+    setActiveTab(id);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const toggleCompare = (itemSlug: string) => {
+    if (comparedItems.includes(itemSlug)) {
+      setComparedItems(comparedItems.filter((s) => s !== itemSlug));
+    } else if (comparedItems.length < 4) {
+      setComparedItems([...comparedItems, itemSlug]);
+    }
+  };
+
+  const frequentlyHired = [
+    { name: "White Chair Sash", price: "$2.50", category: "EVENT HIRE", image: p.image },
+    { name: "White Table Linen", price: "$18.00", category: "EVENT HIRE", image: "/images/tables-product.png" },
+    { name: "Warm Festoon Lighting", price: "$95.00", category: "EVENT HIRE", image: "/images/lighting-product.png" },
+    { name: "White Dinnerware Set", price: "$8.50", category: "EVENT HIRE", image: "/images/hero-event.png" },
+  ];
+
+  const compareProducts = [
+    { slug: "white-tiffany-chair", name: "White Tiffany Chair", image: p.image, price: "$5.50", material: "Painted timber", weight: "4.2 kg", style: "Classic wedding", suitability: "Indoor / outdoor" },
+    { slug: "gold-chiavari-chair", name: "Gold Chiavari Chair", image: "/images/hero-event.png", price: "$8.50", material: "Metal", weight: "5.1 kg", style: "Formal & premium", suitability: "Indoor / covered" },
+    { slug: "black-bentwood-chair", name: "Black Bentwood Chair", image: "/images/warehouse-team.png", price: "$7.00", material: "Timber", weight: "4.8 kg", style: "Modern dining", suitability: "Indoor / covered" },
+    { slug: "white-folding-chair", name: "White Folding Chair", image: "/images/tables-product.png", price: "$4.25", material: "Resin & steel", weight: "4.5 kg", style: "Practical casual", suitability: "Indoor / outdoor" },
+  ];
+
+  const relatedProducts = [
+    { name: "1.8m Trestle Table", price: "$17.00", image: "/images/tables-product.png" },
+    { name: "1.8m Round Banquet Table", price: "$39.00", image: "/images/hero-event.png" },
+    { name: "White Cocktail Table", price: "$22.00", image: p.image },
+    { name: "Rustic Timber Dining Table", price: "$89.00", image: "/images/warehouse-team.png" },
+  ];
+
+  const recentlyViewed = [
+    { name: "Gold Chiavari Chair", price: "$8.50 per event", image: "/images/hero-event.png" },
+    { name: "Black Bentwood Chair", price: "$7.00 per event", image: "/images/warehouse-team.png" },
+    { name: "White Folding Chair", price: "$4.25 per event", image: "/images/tables-product.png" },
+  ];
 
   return (
     <div
-      className="public-site approved-detail"
+      className="public-site product-detail-page-v4"
       style={{
         fontFamily: CONFIG.typography.fontFamily.secondary,
-        backgroundColor: CONFIG.colors.background.primary,
-        color: CONFIG.colors.text.primary,
+        backgroundColor: "#ffffff",
+        color: "#092742",
       }}
     >
       <Seo
@@ -94,477 +106,608 @@ export function ProductDetail({ slug }: { slug: string }) {
         description={p.summary || p.description}
       />
       <PublicHeader active="Hire Products" />
-      <main>
-        <div className="product-crumb">
-          <a href="/">Home</a>
-          <span>›</span>
-          <a href="/products">Hire Products</a>
-          <span>›</span>
-          <a href={`/products#${p.category}`}>{p.category}</a>
-          <span>›</span>
-          {p.name}
+
+      <main className="product-detail-main">
+        {/* Breadcrumb strip matching Screenshot 1 */}
+        <div className="pd-breadcrumb-strip">
+          <div className="pd-breadcrumb-inner">
+            <nav className="pd-breadcrumbs" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              <span className="sep">/</span>
+              <a href="/products">Hire Products</a>
+              <span className="sep">/</span>
+              <a href={`/products#${p.category}`}>{p.category}</a>
+              <span className="sep">/</span>
+              <strong className="current">{p.name}</strong>
+            </nav>
+            <a href="/products" className="pd-back-link">
+              ← Back to {p.category.toLowerCase()}
+            </a>
+          </div>
         </div>
-        <section className="product-detail">
-          <div className={`product-gallery ${zoomed ? "zoomed" : ""} ${colourClass}`}>
-            <div className="detail-thumbs">
-              {gallery.map((image, n) => (
-                <button
-                  className={selectedImage === image ? "active" : ""}
-                  onClick={() => setSelectedImage(image)}
-                  key={`${image}-${n}`}
-                >
-                  <img src={image} alt={`${p.name} view ${n + 1}`} />
-                </button>
-              ))}
-            </div>
-            <button
-              className="main-product-image"
-              onClick={() => setZoomed(!zoomed)}
-              aria-label="Toggle product image zoom"
-            >
-              <img
-                src={selectedImage}
-                alt={`${finish} ${size} ${p.name} with ${cushion} cushion`}
-              />
-              <i className="cushion-preview" aria-hidden="true" />
-            </button>
-            <div className="image-assurance">
-              <span>
-                ◉ Product preview updates with colour, size and cushion
-              </span>
-              <button onClick={() => setZoomed(!zoomed)}>
-                ⌕ {zoomed ? "Reset zoom" : "Zoom image"}
-              </button>
-            </div>
-          </div>
-          <div className="product-copy">
-            <div className="detail-badges">
-              POPULAR {checked && <span>AVAILABLE FOR YOUR DATES</span>}
-            </div>
-            <h1>{p.name}</h1>
-            <div className="rating">
-              ★★★★★ <span>4.9 (142) · Write a review</span>
-            </div>
-            <p>{p.description}</p>
-            <h3>Product colour</h3>
-            <div className="swatch-buttons">
-              {[
-                ["White", "#f3f0e9"],
-                ["Gold", "#c6a15b"],
-                ["Black", "#202326"],
-                ["Red", "#a93232"],
-                ["Blue", "#315b8a"],
-              ].map((x) => (
-                <button
-                  aria-label={`${x[0]} product colour`}
-                  className={finish === x[0] ? "active" : ""}
-                  style={{ background: x[1] }}
-                  onClick={() => setFinish(x[0])}
-                  key={x[0]}
-                >
-                  <span>{x[0]}</span>
-                </button>
-              ))}
-            </div>
-            <h3>Size</h3>
-            <div className="size-buttons">
-              {["Kids", "Small", "Standard", "Large"].map((x) => (
-                <button
-                  className={size === x ? "active" : ""}
-                  onClick={() => setSize(x)}
-                  key={x}
-                >
-                  {x}
-                </button>
-              ))}
-            </div>
-            <h3>Seat cushion colour</h3>
-            <div className="swatch-buttons cushions">
-              {[
-                ["White", "#fafafa"],
-                ["Ivory", "#e9dfc7"],
-                ["Black", "#252525"],
-                ["Red", "#9d3030"],
-                ["Blue", "#315b8a"],
-              ].map((x) => (
-                <button
-                  aria-label={`${x[0]} cushion`}
-                  className={cushion === x[0] ? "active" : ""}
-                  style={{ background: x[1] }}
-                  onClick={() => setCushion(x[0])}
-                  key={x[0]}
-                >
-                  <span>{x[0]}</span>
-                </button>
-              ))}
-            </div>
-            <section className="booking-panel-detail">
-              <h3>When do you need it?</h3>
-              <p className="date-format-note">
-                Enter dates in day / month / year order.
-              </p>
-              <div className="booking-date-grid">
-                <label>
-                  Event / start date
-                  <input
-                    type="date"
-                    value={startDate}
-                    onChange={(e) => {
-                      setStartDate(e.target.value);
-                      setChecked(false);
-                    }}
-                  />
-                  <small>{startDate.split("-").reverse().join(" / ")}</small>
-                </label>
-                <label>
-                  Start time
-                  <input
-                    type="time"
-                    value={startTime}
-                    onChange={(e) => {
-                      setStartTime(e.target.value);
-                      setChecked(false);
-                    }}
-                  />
-                </label>
-                <label>
-                  Return date
-                  <input
-                    type="date"
-                    min={startDate}
-                    value={returnDate}
-                    onChange={(e) => {
-                      setReturnDate(e.target.value);
-                      setChecked(false);
-                    }}
-                  />
-                  <small>{returnDate.split("-").reverse().join(" / ")}</small>
-                </label>
-                <label>
-                  Return time
-                  <input
-                    type="time"
-                    value={returnTime}
-                    onChange={(e) => {
-                      setReturnTime(e.target.value);
-                      setChecked(false);
-                    }}
-                  />
-                </label>
-              </div>
-              <div className="quantity-availability-row">
-                <label>
-                  Quantity{" "}
-                  <span>
+
+        {/* Top Product Hero Layout matching Screenshot 1 */}
+        <section className="pd-hero-container">
+          <div className="pd-hero-inner">
+            {/* Gallery Column */}
+            <div className="pd-gallery-col">
+              <div className="pd-gallery-wrapper">
+                <div className="pd-thumb-list">
+                  {gallery.map((imgUrl, idx) => (
                     <button
-                      onClick={() => {
-                        setQuantity(Math.max(1, quantity - 1));
-                        setChecked(false);
-                      }}
+                      key={idx}
+                      className={`pd-thumb-btn ${activeThumb === idx ? "active" : ""}`}
+                      onClick={() => setActiveThumb(idx)}
+                      aria-label={`View image ${idx + 1}`}
                     >
-                      −
+                      <img src={imgUrl} alt={`${p.name} view ${idx + 1}`} />
                     </button>
+                  ))}
+                </div>
+
+                <div className="pd-main-stage">
+                  <img
+                    src={gallery[activeThumb]}
+                    alt={p.name}
+                    className={`pd-main-img ${zoomed ? "is-zoomed" : ""}`}
+                  />
+                  <button
+                    className={`pd-fav-heart-btn ${isSaved ? "is-active" : ""}`}
+                    onClick={() => setIsSaved(!isSaved)}
+                    aria-label="Save item"
+                  >
+                    {isSaved ? "♥" : "♡"}
+                  </button>
+                  <div className="pd-slide-badge">
+                    {activeThumb + 1} / {gallery.length}
+                  </div>
+                  <button
+                    className="pd-zoom-btn"
+                    onClick={() => setZoomed(!zoomed)}
+                  >
+                    🔍 Zoom
+                  </button>
+                </div>
+              </div>
+
+              <div className="pd-gallery-bottom-links">
+                <button onClick={() => scrollToSection("overview")} className="pd-icon-link">
+                  📐 View dimensions
+                </button>
+                <button onClick={() => scrollToSection("overview")} className="pd-icon-link">
+                  🎬 Product video
+                </button>
+              </div>
+            </div>
+
+            {/* Config & Booking Column */}
+            <div className="pd-config-col">
+              <div className="pd-badge-row">
+                <span className="pd-tag-popular">POPULAR</span>
+                <span className="pd-tag-available">● AVAILABLE FOR YOUR DATES</span>
+              </div>
+
+              <div className="pd-category-kicker">SEATING • WEDDINGS & CELEBRATIONS</div>
+              <h1 className="pd-title">{p.name}</h1>
+
+              <div className="pd-meta-row">
+                <span className="pd-sku">SKU: SK-SEAT-TIF-WHT</span>
+                <span className="pd-stars">★ 4.9 <small>from 42 verified bookings</small></span>
+              </div>
+
+              <p className="pd-description">
+                A timeless white event chair with a comfortable padded seat. A polished choice for ceremonies, receptions, dining and elegant celebrations.
+              </p>
+
+              {/* Frame finish selector */}
+              <div className="pd-option-group">
+                <div className="pd-option-header">
+                  <span>Frame finish</span>
+                  <strong className="pd-option-selected">{frameFinish}</strong>
+                </div>
+                <div className="pd-radio-pills">
+                  {[
+                    { label: "Classic white", extra: "" },
+                    { label: "Gold", extra: "+$3.00" },
+                    { label: "Black", extra: "+$1.50" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.label}
+                      className={`pd-pill-btn ${frameFinish === opt.label ? "active" : ""}`}
+                      onClick={() => setFrameFinish(opt.label)}
+                    >
+                      <span className="pd-radio-dot" />
+                      <b>{opt.label}</b>
+                      {opt.extra && <small>{opt.extra}</small>}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Seat cushion selector */}
+              <div className="pd-option-group">
+                <div className="pd-option-header">
+                  <span>Seat cushion</span>
+                  <strong className="pd-option-selected">{seatCushion}</strong>
+                </div>
+                <div className="pd-radio-pills">
+                  {[
+                    { label: "White", extra: "" },
+                    { label: "Ivory", extra: "" },
+                    { label: "Black", extra: "+$0.50" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.label}
+                      className={`pd-pill-btn ${seatCushion === opt.label ? "active" : ""}`}
+                      onClick={() => setSeatCushion(opt.label)}
+                    >
+                      <b>{opt.label}</b>
+                      {opt.extra && <small>{opt.extra}</small>}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* "When do you need it?" Card matching Screenshot 1 */}
+              <div className="pd-date-card">
+                <h3>When do you need it?</h3>
+                <div className="pd-date-grid">
+                  <div className="pd-date-field">
+                    <label>Event / start date</label>
                     <input
-                      inputMode="numeric"
-                      value={quantity}
-                      onChange={(e) => {
-                        setQuantity(Math.max(1, Number(e.target.value) || 1));
-                        setChecked(false);
-                      }}
+                      type="text"
+                      value="12 Sep 2026"
+                      readOnly
                     />
-                    <button
-                      onClick={() => {
-                        setQuantity(quantity + 1);
-                        setChecked(false);
-                      }}
-                    >
-                      ＋
-                    </button>
-                  </span>
-                </label>
-                {checked && (
-                  <small>
-                    <b>155 available</b> on your selected dates
-                  </small>
-                )}
+                  </div>
+                  <div className="pd-date-field">
+                    <label>Return date</label>
+                    <input
+                      type="text"
+                      value="14 Sep 2026"
+                      readOnly
+                    />
+                  </div>
+                </div>
+
+                <div className="pd-qty-row">
+                  <div className="pd-qty-field">
+                    <label>Quantity</label>
+                    <div className="pd-qty-controls">
+                      <button onClick={() => setQuantity(Math.max(1, quantity - 10))}>−</button>
+                      <input
+                        type="number"
+                        value={quantity}
+                        onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
+                      />
+                      <button onClick={() => setQuantity(quantity + 10)}>+</button>
+                    </div>
+                  </div>
+                  <div className="pd-avail-info">
+                    <b>120 available</b>
+                    <small>Hired in multiples of 10</small>
+                  </div>
+                </div>
+
+                <button
+                  className="pd-btn-check-avail"
+                  onClick={() => setCheckedAvailability(true)}
+                >
+                  Check availability
+                </button>
               </div>
-              <button
-                disabled={
-                  !startDate ||
-                  !returnDate ||
-                  new Date(returnDate) < new Date(startDate)
-                }
-                onClick={() => setChecked(true)}
-              >
-                {checked
-                  ? `✓ ${quantity} available for ${startDate
-                      .split("-")
-                      .reverse()
-                      .join("/")}–${returnDate.split("-").reverse().join("/")}`
-                  : "Check availability"}
-              </button>
-            </section>
-            <section className="price-panel rental-breakdown">
-              <small>Estimated rental total</small>
-              <b>${total.toFixed(2)}</b>
-              <p>
-                {quantity} × ${unitDaily.toFixed(2)} per day × {rentalDays} day
-                {rentalDays === 1 ? "" : "s"}
-              </p>
-              <hr />
-              <span>
-                Selected combination{" "}
-                <b>
-                  {finish} · {size} · {cushion} cushion
-                </b>
-              </span>
-              <span>
-                Hire subtotal <b>${hireSubtotal.toFixed(2)}</b>
-              </span>
-              <span>
-                Refundable security bond <b>${bond.toFixed(2)}</b>
-              </span>
-              <span>
-                GST (10%) <b>${gst.toFixed(2)}</b>
-              </span>
-              <span className="price-total">
-                Total payable <b>${total.toFixed(2)}</b>
-              </span>
-              <em>
-                Bond is $50 up to $300 hire value, $100 above $300, and $200 from
-                $1,000. Final availability and delivery charges are confirmed during
-                booking.
-              </em>
-              <a href="/basket">Add to quote</a>
-              <a href="/create-quote-01">Book this product</a>
-            </section>
+
+              {/* Estimated hire price Card matching Screenshot 1 */}
+              <div className="pd-price-card">
+                <div className="pd-price-card-header">
+                  <span className="pd-price-label">Estimated hire price</span>
+                  <div className="pd-price-amount-wrap">
+                    <b className="pd-price-big">${subtotal.toFixed(2)}</b>
+                    <small className="pd-gst-note">GST included</small>
+                  </div>
+                </div>
+
+                <div className="pd-price-calc-note">
+                  ${unitRate.toFixed(2)} per chair × {quantity} chairs × {rentalDays} days
+                </div>
+
+                <div className="pd-breakdown-table">
+                  <div className="pd-bd-row">
+                    <span>Rental subtotal</span>
+                    <b>${subtotal.toFixed(2)}</b>
+                  </div>
+                  <div className="pd-bd-row">
+                    <span>Delivery, setup & bond</span>
+                    <span className="pd-later">Calculated later</span>
+                  </div>
+                </div>
+
+                <div className="pd-alert-strip">
+                  📋 Availability and final pricing are confirmed when your booking is approved.
+                </div>
+
+                <div className="pd-cta-group">
+                  <a href="/basket" className="pd-btn-primary">
+                    Add to quote
+                  </a>
+                  <a href="/create-quote-01" className="pd-btn-secondary">
+                    Request booking
+                  </a>
+                </div>
+
+                <div className="pd-bottom-actions">
+                  <button onClick={() => setIsSaved(!isSaved)} className="pd-action-text-btn">
+                    {isSaved ? "♥ Item saved" : "♡ Save item"}
+                  </button>
+                  <a href="/contact" className="pd-action-text-btn">
+                    💬 Ask a question
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
-        <nav className="detail-tabs" aria-label="Product detail sections">
-          <button onClick={() => scrollToSection("overview")}>Overview</button>
-          <button onClick={() => scrollToSection("included")}>What’s included</button>
-          <button onClick={() => scrollToSection("delivery")}>Delivery & setup</button>
-          <button onClick={() => scrollToSection("safety")}>Safety</button>
-          <button onClick={() => scrollToSection("reviews")}>Reviews</button>
-          <button onClick={() => scrollToSection("compare")}>Compare</button>
-        </nav>
-        <section className="detail-content" id="overview">
-          <div className="eyebrow">Product details</div>
-          <h2>At a glance</h2>
-          <p>Important dimensions and practical details for planning your layout.</p>
-          <div className="glance-grid">
+
+        {/* Sticky Tab Navigation Bar matching Screenshot 2 */}
+        <div className="pd-tabs-wrapper">
+          <div className="pd-tabs-inner">
             {[
-              ["Overall width", "40 cm"],
-              ["Overall height", "92 cm"],
-              ["Seat height", "45 cm"],
-              ["Seat width", "38 × 40 cm"],
-              ["Material", p.finish],
-              ["Weight", "4.3 kg"],
-              ["Use", "Indoor / outdoor"],
-              ["Stackable", "8 high"],
-            ].map((x) => (
-              <span key={x[0]}>
-                <small>{x[0]}</small>
-                <b>{x[1]}</b>
-              </span>
+              { id: "overview", label: "Overview" },
+              { id: "included", label: "What's included" },
+              { id: "delivery", label: "Delivery & setup" },
+              { id: "safety", label: "Safety" },
+              { id: "reviews", label: "Reviews" },
+              { id: "compare", label: "Compare" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                className={`pd-tab-btn ${activeTab === tab.id ? "active" : ""}`}
+                onClick={() => scrollToSection(tab.id)}
+              >
+                {tab.label}
+              </button>
             ))}
           </div>
-          <section className="layout-guide">
-            <img src={p.image} alt="Chair dimensions" />
-            <div>
-              <h3>Check your venue layout</h3>
-              <p>
-                Use dimensions to plan table spacing and make sure wheelchair paths
-                and accessible aisle clearance are allowed.
-              </p>
-              <button>Download dimension guide</button>
-            </div>
-          </section>
-          <section className="detail-split reverse" id="included">
-            <div>
-              <div className="eyebrow">Your hire includes</div>
-              <h2>Included with your hire</h2>
-              {[
-                "Selected chair frame and size",
-                "Selected padded seat cushion",
-                "Professional cleaning before hire",
-                "Protective transport and handling",
-              ].map((x) => (
-                <p key={x}>✓ &nbsp;{x}</p>
-              ))}
-            </div>
-            <img src={p.image} alt="Chair finish detail" />
-          </section>
-          <section className="detail-split" id="delivery">
-            <img src="/images/warehouse-team.png" alt="Delivery and event setup" />
-            <div>
-              <div className="eyebrow">Delivery & collection</div>
-              <h2>How it gets to your event</h2>
-              {[
-                [
-                  "Delivery",
-                  "Available across Melbourne. Pricing depends on distance, access and order size.",
-                ],
-                [
-                  "Customer pickup",
-                  "Available by confirmed appointment for suitable orders.",
-                ],
-                [
-                  "Setup",
-                  "Optional placement service. Venue layout and access must be confirmed.",
-                ],
-                [
-                  "Minimum order",
-                  "Applies to delivered orders and is confirmed in your quote.",
-                ],
-              ].map((x) => (
-                <p key={x[0]}>
-                  <b>{x[0]}</b>
-                  {x[1]}
-                </p>
-              ))}
-            </div>
-          </section>
-          <section className="safety-band" id="safety">
-            <div>
-              <div className="eyebrow">Care & responsibility</div>
-              <h2>Use it safely</h2>
-              <p>
-                Simple handling and venue checks help protect guests and equipment.
-              </p>
-            </div>
-            <ol>
-              <li>
-                <b>Level surface</b>Place chairs on stable, level flooring.
-              </li>
-              <li>
-                <b>Weather awareness</b>Move under cover during wind or severe weather.
-              </li>
-              <li>
-                <b>Safe use</b>Do not stand on chairs or exceed rated seating use.
-              </li>
-              <li>
-                <b>Return condition</b>Keep clean, dry and ready for collection.
-              </li>
-            </ol>
-          </section>
-          <section className="review-band" id="reviews">
-            <div className="eyebrow">Verified customer feedback</div>
-            <h2>What customers say</h2>
-            <div>
-              <aside>
-                <b>4.9</b>
-                <span>★★★★★</span>
-                <small>Based on 142 verified hires</small>
-              </aside>
-              <blockquote className="active">
-                “The chairs arrived spotless and looked beautiful for our ceremony.
-                Quantities and delivery timing were easy to confirm.”
-                <footer>Verified wedding customer · Carlton North</footer>
-                <a>Read all 142 reviews</a>
-              </blockquote>
-            </div>
-          </section>
-        </section>
-        <section className="complete-setup">
-          <div className="eyebrow">Frequently hired together</div>
-          <h2>Complete your setup</h2>
-          <p>Add compatible items without leaving this product.</p>
-          <div className="related-grid reference-product-grid">
-            {related.slice(0, 8).map((x, i) => (
-              <article key={x.slug}>
-                <a className="product-image" href={`/product-${x.slug}`}>
-                  <img src={x.image} alt={x.name} />
-                  <em>{i % 3 === 0 ? "POPULAR" : ""}</em>
-                  <i>♡</i>
-                </a>
-                <div>
-                  <small>{x.category}</small>
-                  <h3>
-                    <a href={`/product-${x.slug}`}>{x.name}</a>
-                  </h3>
-                  <span className="stars">
-                    ★ 4.9 <small>({24 + i})</small>
-                  </span>
-                  <p>● &nbsp;Available · Professional unit prepared</p>
-                  <b className="catalogue-price">
-                    from <strong>{x.price}</strong>
-                  </b>
-                  <footer>
-                    <a href={`/product-${x.slug}`}>View details</a>
-                    <a href="/basket">Quick add</a>
-                  </footer>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className="comparison-promo" id="compare">
-          <div>
-            <div className="eyebrow">Product comparison</div>
-            <h2>Choose the option that fits your event.</h2>
-            <p>
-              Compare price, dimensions, capacity, finish and minimum hire side by side
-              before adding products to your quote.
+        </div>
+
+        {/* Section 1: At a glance Specs matching Screenshot 2 */}
+        <section className="pd-section" id="overview">
+          <div className="pd-section-inner">
+            <div className="pd-section-kicker">PRODUCT SPECIFICATIONS</div>
+            <h2 className="pd-section-heading">At a glance</h2>
+            <p className="pd-section-sub">
+              Important dimensions and practical details for planning your layout.
             </p>
-          </div>
-          <a className="public-cta" href="/compare">
-            Compare hire products
-          </a>
-        </section>
-        <section className="catalogue-section related-products">
-          <div className="section-intro">
-            <div>
-              <div className="eyebrow">Related hire products</div>
-              <h2>You may also like</h2>
-            </div>
-            <a href="/products">View the complete catalogue →</a>
-          </div>
-          <div className="related-grid reference-product-grid">
-            {related.slice(2, 10).map((x, i) => (
-              <article key={x.slug}>
-                <a className="product-image" href={`/product-${x.slug}`}>
-                  <img src={x.image} alt={x.name} />
-                  <em>{i % 4 === 0 ? "POPULAR" : ""}</em>
-                  <i>♡</i>
-                </a>
-                <div>
-                  <small>{x.category}</small>
-                  <h3>
-                    <a href={`/product-${x.slug}`}>{x.name}</a>
-                  </h3>
-                  <span className="stars">
-                    ★ 4.8 <small>({18 + i})</small>
-                  </span>
-                  <p>{x.summary}</p>
-                  <b className="catalogue-price">
-                    from <strong>{x.price}</strong>
-                  </b>
-                  <footer>
-                    <a href={`/product-${x.slug}`}>View details</a>
-                    <a href="/basket">Quick add</a>
-                  </footer>
+
+            {/* 8 Stat Cards (Responsive Swiping Carousel on Mobile/Tablet) */}
+            <div className="pd-spec-grid">
+              {[
+                { icon: "↔", label: "Overall width", val: "40 cm" },
+                { icon: "↕", label: "Overall height", val: "92 cm" },
+                { icon: "🛋", label: "Seat height", val: "45 cm" },
+                { icon: "🪑", label: "Seat size", val: "38 x 38 cm" },
+                { icon: "◇", label: "Material", val: "Painted timber" },
+                { icon: "⚖", label: "Weight", val: "4.2 kg" },
+                { icon: "🏠", label: "Best for", val: "Indoor / outdoor" },
+                { icon: "▦", label: "Setup footprint", val: "0.16 m²" },
+              ].map((spec, i) => (
+                <div key={i} className="pd-spec-card">
+                  <span className="pd-spec-icon">{spec.icon}</span>
+                  <div className="pd-spec-info">
+                    <small>{spec.label}</small>
+                    <b>{spec.val}</b>
+                  </div>
                 </div>
-              </article>
-            ))}
+              ))}
+            </div>
+
+            {/* Check venue layout box matching Screenshot 2 */}
+            <div className="pd-venue-card">
+              <div className="pd-venue-img-wrap">
+                <img src={p.image} alt="Venue layout dimension diagram" />
+              </div>
+              <div className="pd-venue-content">
+                <h3>Check your venue layout</h3>
+                <p>
+                  Allow comfortable space behind each chair and keep venue walkways, exits and accessible paths clear.
+                </p>
+                <button className="pd-btn-guide">Download dimension guide</button>
+              </div>
+            </div>
           </div>
         </section>
-        <section className="recent-products">
-          <div className="eyebrow">Your hire shortlist</div>
-          <h2>Recently viewed</h2>
-          <div>
-            {hireProducts.slice(0, 8).map((x) => (
-              <a href={`/product-${x.slug}`} key={x.slug}>
-                <img src={x.image} alt={x.name} />
-                <span>
-                  <b>{x.name}</b>
-                  <small>{x.price}</small>
-                </span>
-              </a>
-            ))}
+
+        {/* Section 2: Included with your hire matching Screenshot 2 */}
+        <section className="pd-section" id="included">
+          <div className="pd-section-inner">
+            <div className="pd-split-container">
+              <div className="pd-split-text">
+                <div className="pd-section-kicker">YOUR HIRE INCLUDES</div>
+                <h2 className="pd-section-heading">Included with your hire</h2>
+                <ul className="pd-check-list">
+                  <li><span className="pd-check-icon">✓</span> White Tiffany chair frame</li>
+                  <li><span className="pd-check-icon">✓</span> Selected padded seat cushion</li>
+                  <li><span className="pd-check-icon">✓</span> Professional cleaning before hire</li>
+                  <li><span className="pd-check-icon">✓</span> Protective transport and handling</li>
+                </ul>
+                <p className="pd-footnote">
+                  Chair sashes, aisle decorations and setup placement are optional extras.
+                </p>
+              </div>
+              <div className="pd-split-image-wrap">
+                <img src={p.image} alt="Included with hire close up detail" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: Delivery & Collection matching Screenshot 3 */}
+        <section className="pd-section" id="delivery">
+          <div className="pd-section-inner">
+            <div className="pd-split-container">
+              <div className="pd-split-image-wrap">
+                <img src="/images/warehouse-team.png" alt="Delivery van and event logistics team" />
+              </div>
+              <div className="pd-split-text">
+                <div className="pd-section-kicker">DELIVERY & COLLECTION</div>
+                <h2 className="pd-section-heading">How it gets to your event</h2>
+                <div className="pd-delivery-table">
+                  <div className="pd-del-row">
+                    <b>Delivery</b>
+                    <span>Available across Melbourne. Pricing depends on distance, access and order size.</span>
+                  </div>
+                  <div className="pd-del-row">
+                    <b>Customer pickup</b>
+                    <span>Available by confirmed appointment for suitable vehicles.</span>
+                  </div>
+                  <div className="pd-del-row">
+                    <b>Setup</b>
+                    <span>Optional placement service. Venue layout and access must be confirmed.</span>
+                  </div>
+                  <div className="pd-del-row">
+                    <b>Minimum order</b>
+                    <span>Applies to delivered orders and is confirmed in your quote.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 4: Use it safely Dark Navy Band matching Screenshot 3 */}
+        <section className="pd-section" id="safety">
+          <div className="pd-section-inner">
+            <div className="pd-safety-banner">
+              <div className="pd-safety-intro">
+                <div className="pd-safety-kicker">CARE & RESPONSIBILITY</div>
+                <h2>Use it safely</h2>
+                <p>Simple handling and venue checks help protect guests and equipment.</p>
+              </div>
+              <div className="pd-safety-rules">
+                <div className="pd-rule-item">
+                  <b>01 Level surface</b>
+                  <span>Place chairs on a stable, level floor and keep legs fully supported.</span>
+                </div>
+                <div className="pd-rule-item">
+                  <b>02 Weather awareness</b>
+                  <span>Move timber chairs undercover during rain or severe weather.</span>
+                </div>
+                <div className="pd-rule-item">
+                  <b>03 Safe use</b>
+                  <span>Do not stand on chairs, exceed normal seating use or alter the frame.</span>
+                </div>
+                <div className="pd-rule-item">
+                  <b>04 Return condition</b>
+                  <span>Keep chairs dry and ready for collection in the agreed location.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 5: What customers say Reviews matching Screenshot 3 */}
+        <section className="pd-section" id="reviews">
+          <div className="pd-section-inner">
+            <div className="pd-section-kicker">VERIFIED BOOKING FEEDBACK</div>
+            <h2 className="pd-section-heading">What customers say</h2>
+
+            <div className="pd-reviews-layout">
+              <div className="pd-rating-card">
+                <b className="pd-big-num">4.9</b>
+                <div className="pd-stars-gold">★★★★★</div>
+                <small className="pd-verified-count">Based on 42 verified bookings</small>
+                <hr />
+                <div className="pd-sub-score-row">
+                  <span>Product quality</span>
+                  <b>4.9</b>
+                </div>
+                <div className="pd-sub-score-row">
+                  <span>Cleanliness</span>
+                  <b>5.0</b>
+                </div>
+                <div className="pd-sub-score-row">
+                  <span>Service</span>
+                  <b>4.8</b>
+                </div>
+              </div>
+
+              <div className="pd-quotes-col">
+                <div className="pd-quote-card">
+                  <p>
+                    “The chairs arrived spotless and looked beautiful for our ceremony. Quantities and delivery timing were easy to confirm.”
+                  </p>
+                  <small className="pd-quote-meta">Verified wedding booking · September 2026</small>
+                </div>
+                <div className="pd-quote-card">
+                  <p>
+                    “Comfortable, sturdy and exactly as shown. The team also helped us work out the right number for the room.”
+                  </p>
+                  <small className="pd-quote-meta">Verified corporate booking · August 2026</small>
+                </div>
+
+                <button className="pd-btn-read-reviews">
+                  Read all 42 reviews
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 6: Complete your setup (Swiping Carousel) matching Screenshot 4 */}
+        <section className="pd-section pd-bg-light">
+          <div className="pd-section-inner">
+            <div className="pd-section-kicker">FREQUENTLY HIRED TOGETHER</div>
+            <h2 className="pd-section-heading">Complete your setup</h2>
+            <p className="pd-section-sub">Add compatible items without leaving this product.</p>
+
+            <div className="pd-swiping-carousel">
+              {frequentlyHired.map((item, idx) => (
+                <div key={idx} className="pd-product-card">
+                  <div className="pd-card-img-wrap">
+                    <img src={item.image} alt={item.name} />
+                  </div>
+                  <div className="pd-card-body">
+                    <small className="pd-card-cat">{item.category}</small>
+                    <h3 className="pd-card-title">{item.name}</h3>
+                    <div className="pd-card-price">
+                      From <b>{item.price}</b> <small>per event</small>
+                    </div>
+                    <a href="/basket" className="pd-btn-quick-add">
+                      Quick add
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 7: Choose the chair that fits your event (Comparison Table/Swiping) matching Screenshot 4 */}
+        <section className="pd-section" id="compare">
+          <div className="pd-section-inner">
+            <div className="pd-section-kicker">COMPARE SIMILAR SEATING</div>
+            <h2 className="pd-section-heading">Choose the chair that fits your event</h2>
+            <p className="pd-section-sub">
+              Compare price, material, practical use and event style. Up to four items can be compared.
+            </p>
+
+            <div className="pd-compare-table-wrapper">
+              <div className="pd-compare-matrix">
+                {compareProducts.map((item) => (
+                  <div key={item.slug} className="pd-compare-col">
+                    <div className="pd-cmp-header">
+                      <div className="pd-cmp-img-wrap">
+                        <img src={item.image} alt={item.name} />
+                      </div>
+                      <h3>{item.name}</h3>
+                      <button
+                        className={`pd-cmp-select-btn ${comparedItems.includes(item.slug) ? "selected" : ""}`}
+                        onClick={() => toggleCompare(item.slug)}
+                      >
+                        {comparedItems.includes(item.slug) ? "Selected" : "+ Add to compare"}
+                      </button>
+                    </div>
+
+                    <div className="pd-cmp-row">
+                      <span className="pd-cmp-label">Price / event</span>
+                      <b className="pd-cmp-val">{item.price}</b>
+                    </div>
+                    <div className="pd-cmp-row">
+                      <span className="pd-cmp-label">Material</span>
+                      <span className="pd-cmp-val">{item.material}</span>
+                    </div>
+                    <div className="pd-cmp-row">
+                      <span className="pd-cmp-label">Weight</span>
+                      <span className="pd-cmp-val">{item.weight}</span>
+                    </div>
+                    <div className="pd-cmp-row">
+                      <span className="pd-cmp-label">Event style</span>
+                      <span className="pd-cmp-val">{item.style}</span>
+                    </div>
+                    <div className="pd-cmp-row">
+                      <span className="pd-cmp-label">Suitability</span>
+                      <span className="pd-cmp-val">{item.suitability}</span>
+                    </div>
+
+                    <div className="pd-cmp-footer">
+                      {item.slug === p.slug ? (
+                        <a href="/basket" className="pd-btn-primary">Add to quote</a>
+                      ) : (
+                        <a href={`/product-${item.slug}`} className="pd-btn-secondary">View details</a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 8: You may also like (Swiping Carousel) matching Screenshot 4 */}
+        <section className="pd-section pd-bg-light">
+          <div className="pd-section-inner">
+            <div className="pd-section-kicker">RELATED & ALTERNATIVES</div>
+            <h2 className="pd-section-heading">You may also like</h2>
+
+            <div className="pd-swiping-carousel">
+              {relatedProducts.map((item, idx) => (
+                <div key={idx} className="pd-product-card">
+                  <div className="pd-card-img-wrap">
+                    <img src={item.image} alt={item.name} />
+                  </div>
+                  <div className="pd-card-body">
+                    <small className="pd-card-cat">EVENT HIRE</small>
+                    <h3 className="pd-card-title">{item.name}</h3>
+                    <div className="pd-card-price">
+                      From <b>{item.price}</b> <small>per event</small>
+                    </div>
+                    <a href="/products" className="pd-btn-secondary">
+                      View details
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 9: Recently viewed matching Screenshot 5 */}
+        <section className="pd-section">
+          <div className="pd-section-inner">
+            <div className="pd-section-kicker">YOUR BROWSING HISTORY</div>
+            <h2 className="pd-section-heading">Recently viewed</h2>
+
+            <div className="pd-recent-grid">
+              {recentlyViewed.map((item, idx) => (
+                <a key={idx} href="/products" className="pd-recent-card">
+                  <img src={item.image} alt={item.name} />
+                  <div className="pd-recent-info">
+                    <b>{item.name}</b>
+                    <small>From {item.price}</small>
+                    <span className="pd-recent-link">View product →</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 10: Ready Banner matching Screenshot 5 */}
+        <section className="pd-ready-banner">
+          <div className="pd-ready-inner">
+            <div className="pd-ready-text">
+              <div className="pd-ready-kicker">NEED HELP WITH QUANTITIES?</div>
+              <h2>Let's plan the complete setup.</h2>
+              <p>Tell us your guest count, venue and date. We'll help match chairs, tables and accessories.</p>
+            </div>
+            <div className="pd-ready-actions">
+              <a href="/create-quote-01" className="pd-btn-ready-white">Get a tailored quote</a>
+              <a href="/contact" className="pd-btn-ready-outline">Talk to our team</a>
+            </div>
           </div>
         </section>
       </main>
+
       <PublicFooter />
     </div>
   );

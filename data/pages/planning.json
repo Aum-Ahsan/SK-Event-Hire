@@ -5,23 +5,67 @@
     "keywords": "event planning melbourne, event consultation, venue logistics, event styling advice"
   },
   "hero": {
-    "kicker": "EVENT PLANNING & CONSULTATION",
+    "kicker": "PRACTICAL, WELCOMING EVENT PLANNING",
     "title": "Your event, thoughtfully planned.",
-    "subtitle": "From product choices and quantities to delivery, setup and event-day details, our Melbourne team helps turn your ideas into one practical plan.",
-    "pricePill": "FROM $120 · CLEAR SCOPE BEFORE YOU COMMIT"
+    "subtitle": "From equipment advice to full coordination, we'll help shape a practical, welcoming event around your guests, venue and budget.",
+    "primaryCta": "Start your event brief",
+    "secondaryCta": "Book a consultation",
+    "pricePill": "FROM $120 · CLEAR SCOPE BEFORE YOU COMMIT",
+    "image": "/images/event-planning-hero.png",
+    "consultationCard": {
+      "duration": "60-minute consultation",
+      "price": "From $120",
+      "note": "GST included · availability confirmed before booking"
+    }
   },
   "supportChoice": {
-    "kicker": "CHOOSE YOUR SUPPORT",
-    "title": "Select the planning help you need",
-    "subtitle": "Whether you just need stock quantities checked or a full on-site coordinator."
+    "kicker": "PLANNING SUPPORT",
+    "title": "Choose the support you need",
+    "subtitle": "Start with advice or ask us to coordinate more. We'll recommend a realistic level after reviewing your brief.",
+    "startBriefLink": "Not sure? Start the brief →"
   },
   "supportOptions": [
-    ["Equipment advice", "Products, quantities and practical alternatives."],
-    ["Styling direction", "A coordinated visual direction for furniture, linen and décor."],
-    ["Venue & logistics", "Access, delivery, setup, pack-down and weather planning."],
-    ["On-site coordination", "A clear supplier and event-day handover plan."],
-    ["Full event plan", "One connected plan from the first conversation to event day."]
+    {
+      "id": "01",
+      "title": "Equipment advice",
+      "description": "Practical quantities, sizes and product combinations for your guest count and venue.",
+      "priceTag": "Included with hire",
+      "actionText": "View service details →"
+    },
+    {
+      "id": "02",
+      "title": "Styling consultation",
+      "description": "A focused session for colours, furniture, linen, lighting and coordinated details.",
+      "priceTag": "From $120 / 60 min",
+      "actionText": "View service details →"
+    },
+    {
+      "id": "03",
+      "title": "Setup coordination",
+      "description": "Crew, delivery sequence, placement and pack-down planning for a smooth venue handover.",
+      "priceTag": "Tailored quote",
+      "actionText": "View service details →"
+    },
+    {
+      "id": "04",
+      "title": "Partial planning",
+      "description": "Support for selected parts of your event while you manage the rest.",
+      "priceTag": "Tailored quote",
+      "actionText": "View service details →"
+    },
+    {
+      "id": "05",
+      "title": "Full event planning",
+      "description": "A complete plan covering suppliers, timing, equipment, setup and event day coordination.",
+      "priceTag": "Tailored quote",
+      "actionText": "View service details →"
+    }
   ],
+  "eventsWeHelp": {
+    "kicker": "EVENTS OF EVERY SHAPE",
+    "title": "Events we can help with",
+    "subtitle": "Planning support that adapts to your celebration, audience and venue."
+  },
   "teamSection": {
     "kicker": "MEET YOUR PLANNING TEAM",
     "title": "Meet the people behind the plan"

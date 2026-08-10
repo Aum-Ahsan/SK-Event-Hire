@@ -1,9 +1,4 @@
-import { PublicHeader } from "@/components/layout/PublicHeader";
-import { PublicFooter } from "@/components/layout/PublicFooter";
-import { AboutHeroSection } from "@/sections/about-us/AboutHeroSection";
-import { AboutValuesSection } from "@/sections/about-us/AboutValuesSection";
-import { AboutStatsSection } from "@/sections/about-us/AboutStatsSection";
-import { AboutCtaSection } from "@/sections/about-us/AboutCtaSection";
+import { AboutPage } from "@/components/public/AboutPage";
 
 export const metadata = {
   title: "About Us | SK Event Hire Melbourne",
@@ -12,16 +7,6 @@ export const metadata = {
 };
 
 export default function AboutUsPage() {
-  return (
-    <div className="public-site">
-      <PublicHeader active="About" />
-      <main className="public-main min-h-screen overflow-hidden bg-white">
-        <AboutHeroSection />
-        <AboutValuesSection />
-        <AboutStatsSection />
-        <AboutCtaSection />
-      </main>
-      <PublicFooter />
-    </div>
-  );
+  return <AboutPage />;
 }
+
